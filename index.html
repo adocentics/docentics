@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de Trayectoria Educativa del Estudiante</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bitter:wght@700&display=swap');
+:root{--a:#14493f;--r:#b3362c;--f:#e9efec;--b:#c5d3cd;--o:#f2b705}
+*{box-sizing:border-box}body{margin:0;font-family:'Atkinson Hyperlegible',"Segoe UI",sans-serif;background:var(--f);color:#17231f;line-height:1.45}
+header{background:var(--a);color:#fff;padding:22px max(18px,calc((100% - 952px)/2));border-bottom:6px solid var(--o);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header strong{font:700 22px Bitter,Georgia,serif}
+main{max-width:980px;margin:auto;padding:18px 14px}
+.c{background:#fff;border:1px solid var(--b);border-radius:6px;padding:20px;margin-bottom:16px}
+h3{font:700 20px Bitter,Georgia,serif;color:var(--a);margin:0 0 10px}
+button{font:inherit;background:var(--a);color:#fff;border:1.5px solid var(--a);border-radius:6px;padding:9px 15px;cursor:pointer;margin:3px}
+button:hover{filter:brightness(1.12)}button.s{background:#fff;color:var(--a)}button.on{background:var(--r);border-color:var(--r);color:#fff}
+button.f{font-size:13px;border-style:dashed;text-align:left;padding:5px 10px}
+input,select,textarea{width:100%;padding:10px;border:1.5px solid var(--b);border-radius:6px;font:inherit;background:#fbfdfc}
+:focus-visible{outline:3px solid var(--o);outline-offset:1px}
+textarea{min-height:82px}label{display:block;font-weight:700;margin:16px 0 6px}
+.t{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--b);padding:9px 6px;text-align:left;vertical-align:middle}
+th{background:#dce8e3}
+#hoja{display:none;background:#fff;font-size:11.5px;color:#000}
+#hoja table{margin-bottom:6px}#hoja td{border:1px solid #444;padding:4px 6px;vertical-align:top}#hoja h4{margin:10px 0 4px}
+@page{size:A4;margin:14mm}
+@media print{header,main{display:none}body{background:#fff}#hoja{display:block}.pag+.pag{page-break-before:always}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><strong>Ficha de Trayectoria Educativa del Estudiante</strong><span id="u"></span></header>
+<main id="app">Cargando…</main>
+<div id="hoja"></div>
+<script type="module">
+// PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE
+const firebaseConfig={apiKey:"AIzaSyDpN4qUbBwzfCGDwtaYVfZ4OTzIRcu3L6k",authDomain:"trayectoria-54dc4.firebaseapp.com",projectId:"trayectoria-54dc4",storageBucket:"trayectoria-54dc4.firebasestorage.app",messagingSenderId:"458402023324",appId:"1:458402023324:web:86a51db958c4b1e6702a59"};
+
+const NIV={
+ Inicial:{g:["3 años","4 años","5 años"],e:["A","B","C"],a:["Personal Social","Psicomotriz","Comunicación","Matemática","Ciencia y Tecnología","Otras"],
+  fo:["Muestra curiosidad y entusiasmo al explorar","Expresa con confianza lo que siente","Participa con agrado en juegos grupales","Disfruta cantar, dibujar y moverse"],
+  ne:["Necesita acompañamiento para separarse de su familia","Está aprendiendo a esperar su turno","Requiere apoyo para expresar oralmente sus necesidades","Está fortaleciendo su autonomía en hábitos de aseo"],
+  re:["Juega y comparte materiales con sus compañeros","Prefiere jugar solo y se integra con apoyo","Resuelve desacuerdos con ayuda del adulto"],
+  ap:["Anticipar las actividades con rutinas visuales","Modelar primero la actividad y dar tiempo"]},
+ Primaria:{g:["1.°","2.°","3.°","4.°","5.°","6.°"],e:["AD","A","B","C"],a:["Matemática","Comunicación","Personal Social","Ciencia y Tecnología","Inglés","Arte","Educación Física","Otras"],
+  fo:["Muestra curiosidad y hace preguntas","Es responsable con sus tareas","Colabora en el trabajo en equipo","Destaca en actividades artísticas o deportivas"],
+  ne:["Necesita reforzar la comprensión lectora","Requiere apoyo para resolver problemas matemáticos","Muestra timidez al exponer","Necesita organizar mejor su tiempo"],
+  re:["Mantiene relaciones respetuosas en aula y recreo","Se integra mejor en grupos pequeños","Requiere mediación para resolver conflictos"],
+  ap:["Material concreto y gráficos","Lectura guiada con preguntas"]}};
+const MAS={Inicial:{fo:["Explora y manipula materiales con interés","Sigue indicaciones sencillas","Narra con sus palabras lo que hizo","Coordina bien sus movimientos al correr y saltar","Muestra cariño y empatía"],
+ ne:["Necesita fortalecer su motricidad fina","Requiere apoyo para mantener la atención","Está desarrollando la pronunciación de algunas palabras","Se frustra con facilidad ante una dificultad"],
+ re:["Invita a otros a jugar","Está aprendiendo a compartir","Pide ayuda al adulto cuando lo necesita"],ap:["Actividades cortas con pausas de movimiento","Juegos para fortalecer la motricidad","Acompañamiento afectivo y refuerzo positivo"]},
+ Primaria:{fo:["Lee con agrado","Resuelve cálculos con facilidad","Expresa sus ideas con seguridad","Persevera ante las dificultades","Es solidario con sus compañeros"],
+ ne:["Necesita mejorar su ortografía y puntuación","Requiere fortalecer la producción de textos","Se distrae con facilidad","Necesita practicar las operaciones básicas","Muestra inseguridad ante tareas nuevas"],
+ re:["Participa activamente en los juegos","Apoya a quienes tienen dificultades","Está aprendiendo a respetar turnos y opiniones"],ap:["Instrucciones por pasos","Trabajo en parejas con un compañero tutor","Más tiempo para culminar sus actividades","Participación oral progresiva"]}};
+for(const n in MAS)for(const k in MAS[n])NIV[n][k].push(...MAS[n][k]);
+let cfg={colegio:"",logo:"",areas:{}};
+const areas=n=>[...NIV[n].a.map((a,i)=>[a,i]),...(cfg.areas[n]||[]).map(a=>[a,"_"+a])];
+async function guardarCfg(){try{await F.setDoc(F.doc(db,"config",uid),cfg)}catch(e){aviso(e)}}
+const BAR=["No se identifican barreras","Las consignas extensas dificultan su comprensión","Temor a participar frente al grupo","Poco acceso a materiales o internet en casa"];
+const REC=["Reforzar la lectura diaria en casa","Continuar fortaleciendo su autonomía","Mantener las rutinas que le dieron seguridad","Reforzar operaciones básicas al inicio del año","Aplicar una evaluación diagnóstica al inicio","Mantener comunicación periódica con la familia","Aprovechar sus intereses en las actividades","Dar seguimiento durante el primer bimestre"];
+const LOG={AD:"Supera lo esperado y aplica con autonomía lo aprendido.",A:"Logra los aprendizajes esperados.",B:"Está en proceso; requiere acompañamiento.",C:"Se encuentra en inicio; requiere apoyo constante."};
+const FR=["Siempre","Ocasionalmente","Casi nunca"];
+const FAM=[["viv","El estudiante vive con",["Madre","Padre","Otro familiar o cuidador"],1],["par","La familia participa en las actividades",FR],["com","Comunicación fluida docente y familia",FR],["afe","La situación familiar afectó su desenvolvimiento",["Sí, aprendizajes y comportamiento","Sí, comportamiento","No ha sido afectado"]],["apo","La familia brinda apoyo específico",FR]];
+const ASI=[["as","Asiste regularmente"],["pu","Llega puntualmente"],["ju","Justifica faltas o tardanzas"]];
+const PASOS=["I. Datos","II. Familia","III. Estudiante","IV. Aprendizaje","V. Asistencia","VI. Conducta","VII. Barreras","VIII. Recomendaciones"];
+
+let lista=[],x=null,paso=0,uid="",admin=false,F,db,auth,filtro="";
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const aviso=e=>alert("No se pudo completar. Revisa internet y las reglas de Firebase.\n"+e.message);
+
+async function guardar(f){try{
+ await F.setDoc(F.doc(db,"fichas",f.id),f);}catch(e){aviso(e)}}
+async function cargar(){
+ cfg={colegio:"",logo:"",areas:{}};{const d=await F.getDoc(F.doc(db,"config",uid));if(d.exists())cfg=d.data()}
+ {admin=(await F.getDoc(F.doc(db,"admins",uid))).exists();
+  const c=F.collection(db,"fichas");
+  lista=(await F.getDocs(admin?c:F.query(c,F.where("docente","==",uid)))).docs.map(d=>d.data())}
+ lista=lista.filter(f=>NIV[f.nivel]);inicio()}
+
+function inicio(){x=null;
+ const ver=lista.filter(f=>!filtro||`${f.nivel} ${f.grado} ${f.sec}`===filtro);
+ const grupos=[...new Set(lista.map(f=>`${f.nivel} ${f.grado} ${f.sec}`))].sort();
+ app.innerHTML=`<div class="c"><h3>Mi colegio</h3><label>Nombre del colegio</label><input id="col" value="${esc(cfg.colegio)}"><label>Insignia (imagen)</label><input type="file" id="ins" accept="image/*">${cfg.logo?`<p><img src="${esc(cfg.logo)}" alt="Insignia" height="70"></p>`:""}</div>
+ <div class="c"><h3>Importar estudiantes</h3>
+ <p>Excel con columnas: DNI, APELLIDOS Y NOMBRES, GRADO, SECCION (opcional: EDAD, HERMANOS). El grado puede ser un número.</p>
+ <label>Nivel</label><select id="niv">${Object.keys(NIV).map(n=>`<option>${n}</option>`).join("")}</select>
+ <label>Archivo Excel</label><input type="file" id="xl" accept=".xlsx,.xls"></div>
+ <div class="c"><label>Grado y sección</label><select id="fil"><option value="">Todos</option>${grupos.map(g=>`<option ${g===filtro?"selected":""}>${esc(g)}</option>`).join("")}</select>
+ <p>${ver.filter(f=>f.ok).length} de ${ver.length} fichas completas</p>
+ <button data-do="todos">Imprimir todos (PDF)</button><button class="s" data-do="word">Descargar Word</button>
+ <div class="t"><table><tr><th>Estudiante</th><th>Grado</th><th>Estado</th><th></th></tr>${ver.map(f=>`<tr><td>${esc(f.nom)}</td><td>${esc(f.grado+" "+f.sec)}</td><td>${f.ok?"Completa":"Pendiente"}</td><td><button data-do="abrir" data-v="${esc(f.id)}">Llenar</button><button class="s" data-do="uno" data-v="${esc(f.id)}">Imprimir</button></td></tr>`).join("")}</table></div></div>`;
+ $("#col").onchange=e=>{cfg.colegio=e.target.value;guardarCfg()};
+ $("#ins").onchange=async e=>{try{const m=await createImageBitmap(e.target.files[0]),z=Math.min(1,220/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*z;c.height=m.height*z;c.getContext("2d").drawImage(m,0,0,c.width,c.height);cfg.logo=c.toDataURL("image/png");await guardarCfg();inicio()}catch(err){alert("No se pudo leer la imagen. Usa un archivo PNG o JPG.")}};
+ $("#xl").onchange=importar;$("#fil").onchange=e=>{filtro=e.target.value;inicio()}}
+
+async function importar(e){try{
+ const niv=$("#niv").value,wb=XLSX.read(await e.target.files[0].arrayBuffer());
+ const filas=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});
+ let n=0;
+ for(const r of filas){
+  const o={};for(const k in r)o[k.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().trim()]=String(r[k]).trim();
+  const nom=o["APELLIDOS Y NOMBRES"];if(!nom||!o.DNI)continue;
+  const id=uid+"_"+o.DNI.replace(/\W/g,"");if(lista.some(f=>f.id===id))continue;
+  const num=(o.GRADO||"").match(/\d/)?.[0];
+  const grado=NIV[niv].g.find(g=>num&&g.startsWith(num))||o.GRADO||"";
+  const f={id,docente:uid,nivel:niv,dni:o.DNI,nom,grado,sec:o.SECCION||"",edad:o.EDAD||"",her:o.HERMANOS||"",r:{},ok:false};
+  lista.push(f);n++;await guardar(f)}
+ alert(n?n+" estudiantes importados":"No se importó ninguno nuevo. Revisa los nombres de las columnas.");inicio()}catch(err){aviso(err)}}
+
+const txt=(k,t,frases=[])=>`<label>${t}</label>${frases.map(f=>`<button class="s f" data-do="frase" data-k="${k}" data-v="${esc(f)}">+ ${esc(f)}</button>`).join("")}<textarea data-k="${k}">${esc(x.r[k])}</textarea>`;
+const ops=(k,l,multi)=>l.map(o=>`<button class="${(multi?(x.r[k]||[]).includes(o):x.r[k]===o)?"on":"s"}" data-do="op" data-k="${k}" data-v="${esc(o)}" data-m="${multi||""}">${esc(o)}</button>`).join("");
+const campo=(k,t)=>`<label>${t}</label><input data-d="${k}" value="${esc(x[k])}">`;
+
+function ficha(){
+ const N=NIV[x.nivel];let h="";
+ if(paso==0)h=campo("nom","Apellidos y nombres")+campo("edad","Edad")+campo("grado","Grado cursado")+campo("sec","Sección")+campo("her","Número de hermanos y lugar que ocupa")+txt("info","Información familiar relevante")+txt("cont","Dato de contacto de los padres");
+ if(paso==1)h=FAM.map(([k,t,l,m])=>`<label>${t}</label>${ops(k,l,m)}<input data-k="${k}_o" placeholder="Observación" value="${esc(x.r[k+"_o"])}">`).join("");
+ if(paso==2)h=txt("fort","Fortalezas, cualidades o intereses",N.fo)+txt("deb","Debilidades, limitaciones o necesidades",N.ne)+txt("rel","Relación con sus compañeros",N.re);
+ if(paso==3)h="<p>Marca la calificación y edita la descripción con los logros reales.</p>"+areas(x.nivel).map(([a,i])=>`<label>${esc(a)}</label>${ops("n"+i,N.e)}${String(i)[0]==="_"?`<button class="s f" data-do="quitar" data-v="${esc(a)}">Quitar área</button>`:""}<textarea data-k="d${esc(i)}">${esc(x.r["d"+i])}</textarea>`).join("")+`<label>Agregar otra área o taller</label><input id="na" placeholder="Ejemplo: Tutoría"><button data-do="area">Agregar área</button>`;
+ if(paso==4)h=ASI.map(([k,t])=>`<label>${t}</label>${ops(k,FR)}<input data-k="${k}_o" placeholder="Describa brevemente" value="${esc(x.r[k+"_o"])}">`).join("");
+ if(paso==5)h=(x.nivel==="Inicial"?"":`<label>Nota obtenida (solo si está registrada)</label><input data-k="nota" type="number" min="0" max="20" value="${esc(x.r.nota)}">`)+txt("cond","Descripción",["Respeta los acuerdos de convivencia","Muestra disposición para colaborar","Está mejorando el respeto de las normas"]);
+ if(paso==6)h=txt("barr","Barrera educativa que enfrenta",BAR)+txt("apoyo","Apoyo educativo que requiere",N.ap);
+ if(paso==7)h=txt("rec","Recomendaciones para el nuevo grado",REC);
+ app.innerHTML=`<div class="c"><button class="s" data-do="volver">Volver a la lista</button><button class="s" data-do="uno" data-v="${esc(x.id)}">Imprimir esta ficha</button><h3>${esc(x.nom)} (${x.nivel})</h3>${PASOS.map((p,i)=>`<button class="${i==paso?"on":"s"}" data-do="paso" data-v="${i}">${p}</button>`).join("")}</div>
+ <div class="c">${h}<p>${paso?`<button class="s" data-do="paso" data-v="${paso-1}">Anterior</button>`:""}${paso<7?`<button data-do="paso" data-v="${paso+1}">Guardar y seguir</button>`:`<button data-do="fin">Guardar ficha completa</button><button class="s" data-do="copiar">Aplicar asistencia a todo el salón</button>`}</p></div>`}
+
+function hoja(f){
+ const N=NIV[f.nivel],r=f.r,v=t=>esc(t).replace(/\n/g,"<br>");
+ const tabla=rows=>`<table border="1" style="border-collapse:collapse;width:100%">${rows.map(c=>`<tr>${c.map(y=>`<td>${y}</td>`).join("")}</tr>`).join("")}</table>`;
+ const marcas=(k,l)=>l.map(o=>`${[].concat(r[k]||[]).includes(o)?"☒":"☐"} ${o}`);
+ return `<div class="pag"><div style="text-align:center">${cfg.logo?`<img src="${esc(cfg.logo)}" width="75"><br>`:""}<b>${esc(cfg.colegio)}</b></div><h3 style="text-align:center">FICHA DE TRAYECTORIA EDUCATIVA DEL ESTUDIANTE<br>AÑO 2026</h3>
+ <h4>I. DATOS GENERALES</h4>${tabla([["Nombres y apellidos",v(f.nom)],["Edad",v(f.edad)],["Grado cursado",v(`${f.grado} de ${f.nivel} ${f.sec}`)],["Hermanos y lugar que ocupa",v(f.her)],["Información familiar",v(r.info)],["Contacto de los padres",v(r.cont)]])}
+ <h4>II. ESTUDIANTE Y FAMILIA</h4>${tabla(FAM.map(([k,t,l])=>[t,...marcas(k,l),v(r[k+"_o"])]))}
+ <h4>III. ESTUDIANTE</h4>${tabla([["Fortalezas, cualidades o intereses",v(r.fort)],["Debilidades, limitaciones o necesidades",v(r.deb)],["Relación con sus compañeros",v(r.rel)]])}
+ <h4>IV. ESTUDIANTE Y APRENDIZAJE</h4>${tabla([["Área","Calificación y logros"],...areas(f.nivel).map(([a,i])=>[esc(a),v([r["n"+i],r["d"+i]].filter(Boolean).join(" - "))])])}
+ <h4>V. ASISTENCIA Y PUNTUALIDAD</h4>${tabla(ASI.map(([k,t])=>[t,...marcas(k,FR),v(r[k+"_o"])]))}
+ <h4>VI. CONDUCTA</h4>${tabla([["Nota: "+v(r.nota),v(r.cond)]])}
+ <h4>VII. BARRERAS Y APOYOS EDUCATIVOS</h4>${tabla([["Barrera",v(r.barr)],["Apoyo",v(r.apoyo)]])}
+ <h4>VIII. RECOMENDACIONES PARA EL NUEVO GRADO</h4>${tabla([[v(r.rec)]])}
+ <p style="margin-top:50px;text-align:center">_________________________<br>Firma del docente</p></div>`}
+const seleccion=()=>lista.filter(f=>!filtro||`${f.nivel} ${f.grado} ${f.sec}`===filtro);
+
+document.addEventListener("input",e=>{if(!x)return;const d=e.target.dataset;if(d.k)x.r[d.k]=e.target.value;if(d.d)x[d.d]=e.target.value});
+document.addEventListener("change",e=>{if(x&&(e.target.dataset.k||e.target.dataset.d))guardar(x)});
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-do]");if(!b)return;const{do:a,k,v,m}=b.dataset;
+ if(a==="abrir"){x=lista.find(f=>f.id===v);paso=0;ficha()}
+ if(a==="volver")inicio();
+ if(a==="paso"){await guardar(x);paso=+v;ficha();scrollTo(0,0)}
+ if(a==="frase"){x.r[k]=x.r[k]?x.r[k]+". "+v:v;await guardar(x);ficha()}
+ if(a==="op"){if(m){const s=x.r[k]||[];x.r[k]=s.includes(v)?s.filter(y=>y!==v):[...s,v]}else{x.r[k]=v;
+   if(k[0]==="n"&&LOG[v]){const d="d"+k.slice(1);if(!x.r[d]||Object.values(LOG).includes(x.r[d]))x.r[d]=LOG[v]}}
+  await guardar(x);ficha()}
+ if(a==="fin"){const falta=[...FAM.slice(1),...ASI].some(([q])=>!x.r[q]);if(falta)return alert("Faltan casillas por marcar en los apartados II o V.");x.ok=true;await guardar(x);inicio()}
+ if(a==="copiar"&&confirm("Se copiarán las tres marcas de asistencia a todos los estudiantes del mismo grado y sección.")){
+  for(const f of lista.filter(f=>f!==x&&f.nivel===x.nivel&&f.grado===x.grado&&f.sec===x.sec)){ASI.forEach(([q])=>{if(x.r[q])f.r[q]=x.r[q]});await guardar(f)}}
+ if(a==="area"){const n=$("#na").value.trim(),l=cfg.areas[x.nivel]||[];if(n&&!areas(x.nivel).some(([q])=>q.toLowerCase()===n.toLowerCase())){cfg.areas[x.nivel]=[...l,n];await guardarCfg();ficha()}}
+ if(a==="quitar"&&confirm("El área se quitará de todas las fichas de este nivel.")){cfg.areas[x.nivel]=cfg.areas[x.nivel].filter(q=>q!==v);await guardarCfg();ficha()}
+ if(a==="uno"){$("#hoja").innerHTML=hoja(lista.find(f=>f.id===v));print()}
+ if(a==="todos"){$("#hoja").innerHTML=seleccion().map(hoja).join("");print()}
+ if(a==="word"){const l=document.createElement("a");l.href=URL.createObjectURL(new Blob(["\ufeff<html><meta charset='utf-8'><body>"+seleccion().map(hoja).join("<br style='page-break-before:always'>")+"</body></html>"],{type:"application/msword"}));l.download="fichas_trayectoria.doc";l.click()}
+ if(a==="salir")F.signOut(auth)});
+
+if(firebaseConfig.apiKey==="TU_API_KEY")app.innerHTML='<div class="c">Falta conectar el sistema a Firebase. Pega tu configuración en este archivo.</div>';
+else try{
+ const u="https://www.gstatic.com/firebasejs/10.12.0/firebase-";
+ const[A,B,C]=await Promise.all([import(u+"app.js"),import(u+"auth.js"),import(u+"firestore.js")]);
+ F={...B,...C};const ap=A.initializeApp(firebaseConfig);auth=B.getAuth(ap);db=C.getFirestore(ap);
+ B.onAuthStateChanged(auth,s=>{
+  if(s){uid=s.uid;$("#u").innerHTML=`${esc(s.email)} <button class="s" data-do="salir">Salir</button>`;cargar().catch(aviso)}
+  else{lista=[];x=null;$("#u").textContent="";$("#hoja").innerHTML="";
+   app.innerHTML=`<div class="c" style="max-width:360px;margin:auto"><label>Correo</label><input id="em" type="email"><label>Clave</label><input id="cl" type="password"><p><button id="in">Ingresar</button></p></div>`;
+   $("#in").onclick=()=>B.signInWithEmailAndPassword(auth,$("#em").value,$("#cl").value).catch(()=>alert("Correo o clave incorrectos"))}})}
+catch(e){aviso(e)}
+</script>
+</body>
+</html>
