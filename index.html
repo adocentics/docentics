@@ -75,6 +75,12 @@ const LOG={AD:"Supera lo esperado y aplica con autonomía lo aprendido.",A:"Logr
 const FR=["Siempre","Ocasionalmente","Casi nunca"];
 const FAM=[["viv","El estudiante vive con",["Madre","Padre","Otro familiar o cuidador"],1],["par","La familia participa en las actividades",FR],["com","Comunicación fluida docente y familia",FR],["afe","La situación familiar afectó su desenvolvimiento",["Sí, aprendizajes y comportamiento","Sí, comportamiento","No ha sido afectado"]],["apo","La familia brinda apoyo específico",FR]];
 const ASI=[["as","Asiste regularmente"],["pu","Llega puntualmente"],["ju","Justifica faltas o tardanzas"]];
+const CONC={
+ AD:["Destaca en el área: aplica lo aprendido en situaciones nuevas y explica con claridad cómo lo hizo.","Supera lo esperado; propone ideas propias y apoya a sus compañeros.","Demuestra un desempeño sobresaliente y autonomía. Se recomienda plantearle retos de mayor complejidad."],
+ A:["Logra lo esperado y resuelve las actividades propuestas con seguridad.","Comprende lo trabajado y lo aplica en situaciones cotidianas; puede seguir profundizando.","Cumple con los propósitos del área y participa con interés."],
+ B:["Avanza en sus aprendizajes, pero aún necesita acompañamiento para resolver las actividades con autonomía.","Comprende las ideas principales; requiere más práctica para aplicarlas en situaciones nuevas.","Muestra progreso cuando recibe ejemplos y retroalimentación. Se recomienda reforzar en casa."],
+ C:["Muestra un avance mínimo y requiere acompañamiento constante del docente y la familia.","Presenta dificultades para desarrollar las actividades; necesita apoyo personalizado y más tiempo.","Se encuentra en inicio. Se recomienda una evaluación diagnóstica y refuerzo desde el comienzo del año."]};
+const CONDUCTA=["Respeta los acuerdos de convivencia","Muestra disposición para colaborar","Está mejorando el respeto de las normas","Mantiene un trato respetuoso con sus compañeros y docentes","Es puntual y responsable con sus deberes","Participa con orden y escucha a los demás","Resuelve los conflictos mediante el diálogo","Demuestra solidaridad y empatía","Cuida los materiales y el ambiente del aula","Asume las consecuencias de sus actos y busca mejorar","Necesita recordatorios para respetar los turnos de participación","Se distrae e interrumpe con frecuencia; requiere acompañamiento","Le cuesta controlar sus emociones ante los desacuerdos","Requiere reforzar el respeto hacia sus compañeros","Necesita seguimiento conjunto de la tutoría y la familia"];
 const PASOS=["I. Datos","II. Familia","III. Estudiante","IV. Aprendizaje","V. Asistencia","VI. Conducta","VII. Barreras","VIII. Recomendaciones"];
 
 let demo=false,lista=[],x=null,paso=0,uid="",admin=false,F,db,auth,A,B,otra,filtro="";
@@ -95,7 +101,7 @@ async function cargar(){
 function inicio(){x=null;
  const ver=lista.filter(f=>!filtro||`${f.nivel} ${f.grado} ${f.sec}`===filtro);
  const grupos=[...new Set(lista.map(f=>`${f.nivel} ${f.grado} ${f.sec}`))].sort();
- app.innerHTML=`${admin?`<p><button data-do="panel">Panel de docentes</button></p>`:""}<div class="c"><h3>Mi colegio</h3><label>Nombre del colegio</label><input id="col" value="${esc(cfg.colegio)}"><label>Insignia (imagen)</label><input type="file" id="ins" accept="image/*">${cfg.logo?`<p><img src="${esc(cfg.logo)}" alt="Insignia" height="70"></p>`:""}</div>
+ app.innerHTML=`${admin?`<p><button data-do="panel">Panel de docentes</button></p>`:""}<div class="c"><h3>Mi colegio</h3><label>Nombre del colegio</label><input id="col" value="${esc(cfg.colegio)}"><label>Insignia (imagen)</label><input type="file" id="ins" accept="image/*">${cfg.logo?`<p><img src="${esc(cfg.logo)}" alt="Insignia" height="70"></p>`:""}<p><label><input type="checkbox" id="sub" style="width:auto" ${cfg.sub?"checked":""}> Incluir firma del subdirector(a)</label></p></div>
  <div class="c"><h3>Importar estudiantes</h3>
  <p>Excel con columnas: DNI, APELLIDOS Y NOMBRES, GRADO, SECCIÓN (opcional: EDAD, HERMANOS). El grado puede ser PRIMERO, 1 o 1.°.</p><button class="s" data-do="plantilla">Descargar plantilla</button>
  <label>Nivel</label><select id="niv"><option value="">Elige el nivel</option>${Object.keys(NIV).map(n=>`<option>${n}</option>`).join("")}</select>
@@ -108,7 +114,8 @@ function inicio(){x=null;
  <div class="c"><label>Grado y sección</label><select id="fil"><option value="">Todos</option>${grupos.map(g=>`<option ${g===filtro?"selected":""}>${esc(g)}</option>`).join("")}</select>
  <p>${ver.filter(f=>f.ok).length} de ${ver.length} fichas completas</p>
  <button data-do="todos">Anexo 3 de todos en PDF</button><button class="s" data-do="word">Anexo 3 de todos en Word</button>
- <div class="t"><table><tr><th>Estudiante</th><th>Grado</th><th>Estado</th><th></th></tr>${ver.map(f=>`<tr><td>${esc(f.nom)}</td><td>${esc(f.grado+" "+f.sec)}</td><td>${f.ok?"Completa":"Pendiente"}</td><td><button data-do="abrir" data-v="${esc(f.id)}">Llenar</button><button class="s" data-do="uno" data-v="${esc(f.id)}">PDF</button><button class="s" data-do="word1" data-v="${esc(f.id)}">Word</button></td></tr>`).join("")}</table></div></div>`;
+ <div class="t"><table><tr><th>Estudiante</th><th>Grado</th><th>Estado</th><th></th></tr>${ver.map(f=>`<tr><td>${esc(f.nom)}</td><td>${esc(f.grado+" "+f.sec)}</td><td>${f.ok?"Completa":"Pendiente"}</td><td><button data-do="abrir" data-v="${esc(f.id)}">Llenar</button><button class="s" data-do="uno" data-v="${esc(f.id)}">PDF</button><button class="s" data-do="word1" data-v="${esc(f.id)}">Word</button><button class="s" data-do="eliminar" data-v="${esc(f.id)}">Eliminar</button></td></tr>`).join("")}</table></div></div>`;
+ $("#sub").onchange=e=>{cfg.sub=e.target.checked;guardarCfg()};
  $("#col").onchange=e=>{cfg.colegio=e.target.value;guardarCfg()};
  $("#ins").onchange=async e=>{try{const m=await createImageBitmap(e.target.files[0]),z=Math.min(1,220/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*z;c.height=m.height*z;c.getContext("2d").drawImage(m,0,0,c.width,c.height);cfg.logo=c.toDataURL("image/png");await guardarCfg();inicio()}catch(err){alert("No se pudo leer la imagen. Usa un archivo PNG o JPG.")}};
  $("#xl").onchange=importar;$("#niv").onchange=()=>{const n=$("#niv").value;$("#m_gra").innerHTML=n?NIV[n].g.map(g=>`<option>${g}</option>`).join(""):'<option value="">Elige primero el nivel</option>'};$("#fil").onchange=e=>{filtro=e.target.value;inicio()}}
@@ -163,6 +170,10 @@ const txt=(k,t,frases=[])=>`<label>${t}</label>${frases.map(f=>`<button class="s
 const ops=(k,l,multi)=>l.map(o=>`<button class="${(multi?(x.r[k]||[]).includes(o):x.r[k]===o)?"on":"s"}" data-do="op" data-k="${k}" data-v="${esc(o)}" data-m="${multi||""}">${esc(o)}</button>`).join("");
 const campo=(k,t)=>`<label>${t}</label><input data-d="${k}" value="${esc(x[k])}">`;
 
+async function eliminar(id){const f=lista.find(f=>f.id===id);
+ if(!f||!confirm("¿Eliminar a "+f.nom+" y su ficha? No se puede deshacer."))return;
+ try{if(!demo)await F.deleteDoc(F.doc(db,"fichas",id));lista=lista.filter(q=>q.id!==id);inicio()}catch(e){aviso(e)}}
+
 async function panel(){try{x=null;
  const l=(await F.getDocs(F.collection(db,"docentes"))).docs.map(d=>({id:d.id,...d.data()}));
  app.innerHTML=`<button class="s" data-do="volver">Volver a mis fichas</button><div class="c"><h3>Nuevo docente</h3><label>Nombre</label><input id="dn"><label>Correo</label><input id="dc" type="email"><label>Clave inicial (mínimo 6 caracteres)</label><input id="dp"><p><button data-do="crear">Crear cuenta</button></p></div>
@@ -182,9 +193,9 @@ function ficha(){
  if(paso==0)h=campo("nom","Apellidos y nombres")+campo("edad","Edad")+campo("grado","Grado cursado")+campo("sec","Sección")+campo("her","Número de hermanos y lugar que ocupa")+txt("info","Información familiar relevante")+txt("cont","Dato de contacto de los padres");
  if(paso==1)h=FAM.map(([k,t,l,m])=>`<label>${t}</label>${ops(k,l,m)}<input data-k="${k}_o" placeholder="Observación" value="${esc(x.r[k+"_o"])}">`).join("");
  if(paso==2)h=txt("fort","Fortalezas, cualidades o intereses",N.fo)+txt("deb","Debilidades, limitaciones o necesidades",N.ne)+txt("rel","Relación con sus compañeros",N.re);
- if(paso==3)h="<p>Marca la calificación y edita la descripción con los logros reales. Las áreas que dejes vacías no se imprimen. Para desmarcar, vuelve a pulsar la letra.</p>"+areas(x.nivel).map(([a,i])=>`<label>${esc(a)}</label>${ops("n"+i,N.e)}${String(i)[0]==="_"?`<button class="s f" data-do="quitar" data-v="${esc(a)}">Quitar área</button>`:""}<textarea data-k="d${esc(i)}">${esc(x.r["d"+i])}</textarea>`).join("")+`<label>Agregar otra área o taller</label><input id="na" placeholder="Ejemplo: Tutoría"><button data-do="area">Agregar área</button>`;
+ if(paso==3)h="<p>Marca la calificación y edita la descripción con los logros reales. Las áreas que dejes vacías no se imprimen. Para desmarcar, vuelve a pulsar la letra.</p>"+areas(x.nivel).map(([a,i])=>`<label>${esc(a)}</label>${ops("n"+i,N.e)}${String(i)[0]==="_"?`<button class="s f" data-do="quitar" data-v="${esc(a)}">Quitar área</button>`:""}${(CONC[x.r["n"+i]]||[]).map(c=>`<button class="s f" data-do="conc" data-k="d${esc(i)}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}<textarea data-k="d${esc(i)}">${esc(x.r["d"+i])}</textarea>`).join("")+`<label>Agregar otra área o taller</label><input id="na" placeholder="Ejemplo: Tutoría"><button data-do="area">Agregar área</button>`;
  if(paso==4)h=ASI.map(([k,t])=>`<label>${t}</label>${ops(k,FR)}<input data-k="${k}_o" placeholder="Describa brevemente" value="${esc(x.r[k+"_o"])}">`).join("");
- if(paso==5)h=`<label>Nota de conducta (en números, de 0 a 20)</label><input data-k="nota" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="Ejemplo: 16" value="${esc(x.r.nota)}">`+txt("cond","Descripción de la conducta",["Respeta los acuerdos de convivencia","Muestra disposición para colaborar","Está mejorando el respeto de las normas"]);
+ if(paso==5)h=`<label>Nota de conducta (en números, de 0 a 20)</label><input data-k="nota" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="Ejemplo: 16" value="${esc(x.r.nota)}">`+txt("cond","Descripción de la conducta",CONDUCTA);
  if(paso==6)h=txt("barr","Barrera educativa que enfrenta",BAR)+txt("apoyo","Apoyo educativo que requiere",N.ap);
  if(paso==7)h=txt("rec","Recomendaciones para el nuevo grado",[...REC,...(N.rc||[])]);
  app.innerHTML=`<div class="c"><button class="s" data-do="volver">Volver a la lista</button><button class="s" data-do="uno" data-v="${esc(x.id)}">Anexo 3 en PDF</button><button class="s" data-do="word1" data-v="${esc(x.id)}">Anexo 3 en Word</button><h3>${esc(x.nom)} (${x.nivel})</h3>${PASOS.map((p,i)=>`<button class="${i==paso?"on":"s"}" data-do="paso" data-v="${i}">${p}</button>`).join("")}</div>
@@ -202,7 +213,7 @@ function hoja(f){
  const valor=lista=>tabla([cab(["Aspecto","32%"],["Valoración","33%"],["Observación","35%"]),...lista.map(([k,t,l])=>celda(t,{bg:CL,c:AZ,b:1})+celda(marcas(k,l))+celda(v(r[k+"_o"])))]);
  const COL={AD:"#cdeeda",A:"#d5e6fb",B:"#fdeec2",C:"#f9d5d3"};
  const notas=areas(f.nivel).map(([a,i])=>[a,r["n"+i]||"",String(r["d"+i]||"").trim()]).filter(y=>y[1]||y[2]);
- const firma=t=>`<td width="50%" style="border:none;text-align:center;padding:0 20pt">_______________________________<br><b style="color:${AZ}">${t}</b></td>`;
+ const firma=t=>`<td width="${cfg.sub?33:50}%" style="border:none;text-align:center;padding:0 6pt">_______________________<br><b style="color:${AZ}">${t}</b></td>`;
  return `<div class="pag" style="font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:10.5pt;color:#1b2433">
  <table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border-bottom:4pt solid ${CE}"><tr>
  ${cfg.logo?`<td width="16%" bgcolor="${CL}" style="background:${CL};text-align:center;vertical-align:middle;padding:6pt"><img src="${esc(cfg.logo)}" width="70"></td>`:""}
@@ -219,7 +230,7 @@ function hoja(f){
  ${titulo("VI","CONDUCTA")}${tabla([dato("Nota de conducta (0 a 20)",`<b style="font-size:13pt">${v(r.nota)}</b>`),dato("Descripción",v(r.cond))])}
  ${titulo("VII","BARRERAS Y APOYOS EDUCATIVOS")}${tabla([dato("Barrera",v(r.barr)),dato("Apoyo",v(r.apoyo))])}
  ${titulo("VIII","RECOMENDACIONES PARA EL NUEVO GRADO")}${tabla([celda(v(r.rec))])}
- <table width="100%" style="width:100%;margin-top:48pt;page-break-inside:avoid"><tr>${firma("Firma del docente")}${firma("Firma del director(a)")}</tr></table></div>`}
+ <table width="100%" style="width:100%;margin-top:48pt;page-break-inside:avoid"><tr>${firma("Firma del docente")}${cfg.sub?firma("Firma del subdirector(a)"):""}${firma("Firma del director(a)")}</tr></table></div>`}
 function descargarWord(fichas,nombre){
  const html=`\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>@page S{size:595.3pt 841.9pt;margin:40pt}div.S{page:S}p,table{mso-pagination:widow-orphan}</style></head><body><div class="S">${fichas.map(hoja).join('<br clear="all" style="mso-special-character:line-break;page-break-before:always">')}</div></body></html>`;
  const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([html],{type:"application/msword"}));l.download=nombre+".doc";l.click()}
@@ -232,9 +243,11 @@ document.addEventListener("click",async e=>{
  if(a==="abrir"){x=lista.find(f=>f.id===v);paso=0;ficha()}
  if(a==="volver")inicio();
  if(a==="paso"){await guardar(x);paso=+v;ficha();scrollTo(0,0)}
+ if(a==="conc"){const t=(x.r[k]||"").trim(),auto=Object.values(LOG).includes(t)||Object.values(CONC).flat().includes(t);x.r[k]=!t||auto?v:t+" "+v;await guardar(x);ficha()}
+ if(a==="eliminar")await eliminar(v);
  if(a==="frase"){x.r[k]=x.r[k]?x.r[k]+". "+v:v;await guardar(x);ficha()}
  if(a==="op"){if(m){const s=x.r[k]||[];x.r[k]=s.includes(v)?s.filter(y=>y!==v):[...s,v]}else{const quita=k[0]==="n"&&x.r[k]===v;x.r[k]=quita?"":v;
-   if(k[0]==="n"&&LOG[v]){const d="d"+k.slice(1);if(!x.r[d]||Object.values(LOG).includes(x.r[d]))x.r[d]=quita?"":LOG[v]}}
+   if(k[0]==="n"&&LOG[v]){const d="d"+k.slice(1);if(!x.r[d]||Object.values(LOG).includes(x.r[d])||Object.values(CONC).flat().includes(x.r[d]))x.r[d]=quita?"":LOG[v]}}
   await guardar(x);ficha()}
  if(a==="fin"){const falta=[...FAM.slice(1),...ASI].some(([q])=>!x.r[q]);if(falta)return alert("Faltan casillas por marcar en los apartados II o V.");x.ok=true;await guardar(x);inicio()}
  if(a==="copiar"&&confirm("Se copiarán las tres marcas de asistencia a todos los estudiantes del mismo grado y sección.")){
