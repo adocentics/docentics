@@ -117,7 +117,7 @@ const conclusiones=(niv,area,letra)=>{const d=AX[niv]?.[area];if(!d)return CONC[
 const esAuto=t=>Object.values(LOG).includes(t)||Object.values(CONC).flat().includes(t)||Object.entries(AX).some(([n,m])=>Object.keys(m).some(a=>["AD","A","B","C"].some(l=>conclusiones(n,a,l).includes(t))));
 const PASOS=["I. Datos","II. Familia","III. Estudiante","IV. Aprendizaje","V. Asistencia","VI. Conducta","VII. Barreras","VIII. Recomendaciones"];
 
-let demo=false,lista=[],x=null,paso=0,uid="",admin=false,F,db,auth,A,B,otra,filtro="";
+let nivelAsig="",ocultas=[],demo=false,lista=[],x=null,paso=0,uid="",admin=false,F,db,auth,A,B,otra,filtro="";
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const aviso=e=>alert("No se pudo completar. Revisa internet y las reglas de Firebase.\n"+e.message);
@@ -128,9 +128,12 @@ async function cargar(){
  cfg={colegio:"",logo:"",areas:{}};{const d=await F.getDoc(F.doc(db,"config",uid));if(d.exists())cfg=d.data()}
  {admin=(await F.getDoc(F.doc(db,"admins",uid))).exists();
   const c=F.collection(db,"fichas");
-  if(!admin){const d=await F.getDoc(F.doc(db,"docentes",uid));if(!d.exists()||!d.data().activo){app.innerHTML='<div class="c">Tu cuenta no tiene acceso activo. Comunícate con el administrador.</div>';return}}
+  nivelAsig="";ocultas=[];
+  if(!admin){const d=await F.getDoc(F.doc(db,"docentes",uid));if(!d.exists()||!d.data().activo){app.innerHTML='<div class="c">Tu cuenta no tiene acceso activo. Comunícate con el administrador.</div>';return}nivelAsig=d.data().nivel||""}
   lista=(await F.getDocs(F.query(c,F.where("docente","==",uid)))).docs.map(d=>d.data())}
- lista=lista.filter(f=>NIV[f.nivel]);inicio()}
+ lista=lista.filter(f=>NIV[f.nivel]);
+ if(nivelAsig){ocultas=lista.filter(f=>f.nivel!==nivelAsig).map(f=>f.id);lista=lista.filter(f=>f.nivel===nivelAsig)}
+ inicio()}
 
 function inicio(){x=null;
  const ver=lista.filter(f=>!filtro||`${f.nivel} ${f.grado} ${f.sec}`===filtro);
@@ -138,7 +141,7 @@ function inicio(){x=null;
  app.innerHTML=`${admin?`<p><button data-do="panel">Panel de docentes</button></p>`:""}<div class="c"><h3>Mi colegio</h3><label>Nombre del colegio</label><input id="col" value="${esc(cfg.colegio)}"><label>Nombre del docente</label><input id="doc" autocomplete="name" maxlength="80" placeholder="Nombres y apellidos" value="${esc(cfg.docente)}"><label>Insignia (imagen)</label><input type="file" id="ins" accept="image/*">${cfg.logo?`<p><img src="${esc(cfg.logo)}" alt="Insignia" height="70"></p>`:""}<p><label><input type="checkbox" id="sub" style="width:auto" ${cfg.sub?"checked":""}> Incluir firma del subdirector(a)</label></p></div>
  <div class="c"><h3>Importar estudiantes</h3>
  <p>Excel con columnas: DNI, APELLIDOS Y NOMBRES, GRADO, SECCIÓN (opcional: EDAD, HERMANOS). El grado puede ser PRIMERO, 1 o 1.°.</p><button class="s" data-do="plantilla">Descargar plantilla</button>
- <label>Nivel</label><select id="niv"><option value="">Elige el nivel</option>${Object.keys(NIV).map(n=>`<option>${n}</option>`).join("")}</select>
+ <label>Nivel</label><select id="niv">${nivelAsig?"":`<option value="">Elige el nivel</option>`}${(nivelAsig?[nivelAsig]:Object.keys(NIV)).map(n=>`<option>${n}</option>`).join("")}</select>
  <label>Archivo Excel</label><input type="file" id="xl" accept=".xlsx,.xls">
  <details><summary><b>Agregar un estudiante a mano</b> (usa el nivel elegido arriba)</summary>
  <label>DNI</label><input id="m_dni" inputmode="numeric"><label>Apellidos y nombres</label><input id="m_nom">
@@ -153,7 +156,7 @@ function inicio(){x=null;
  $("#doc").onchange=e=>{cfg.docente=e.target.value=e.target.value.trim().replace(/\s+/g," ");guardarCfg()};
  $("#col").onchange=e=>{cfg.colegio=e.target.value;guardarCfg()};
  $("#ins").onchange=async e=>{try{const m=await createImageBitmap(e.target.files[0]),z=Math.min(1,220/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*z;c.height=m.height*z;c.getContext("2d").drawImage(m,0,0,c.width,c.height);cfg.logo=c.toDataURL("image/png");await guardarCfg();inicio()}catch(err){alert("No se pudo leer la imagen. Usa un archivo PNG o JPG.")}};
- $("#xl").onchange=importar;$("#niv").onchange=()=>{const n=$("#niv").value;$("#m_gra").innerHTML=n?NIV[n].g.map(g=>`<option>${g}</option>`).join(""):'<option value="">Elige primero el nivel</option>'};$("#fil").onchange=e=>{filtro=e.target.value;inicio()}}
+ $("#xl").onchange=importar;$("#niv").onchange=()=>{const n=$("#niv").value;$("#m_gra").innerHTML=n?NIV[n].g.map(g=>`<option>${g}</option>`).join(""):'<option value="">Elige primero el nivel</option>'};$("#fil").onchange=e=>{filtro=e.target.value;inicio()};if(nivelAsig)$("#niv").onchange()}
 
 const limpio=t=>String(t??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().trim();
 const COLS=["DNI","APELLIDOS Y NOMBRES","GRADO","SECCIÓN","EDAD","HERMANOS"];
@@ -163,6 +166,7 @@ function gradoDe(niv,t){t=limpio(t);let n=t.match(/\d+/)?.[0];
 // Devuelve "nuevo", "existe" o "error". Una ficha sin llenar se puede volver a registrar para corregirla.
 async function registrar(niv,dni,nom,grado,sec,edad,her){
  const id=uid+"_"+dni.replace(/\W/g,""),i=lista.findIndex(f=>f.id===id);
+ if(ocultas.includes(id))return"otro";
  if(i>=0&&(lista[i].ok||Object.values(lista[i].r).some(v=>v&&v.length)))return"existe";
  const f={id,docente:uid,nivel:niv,dni,nom,grado,sec,edad,her,r:{},ok:false};
  if(!await guardar(f))return"error";
@@ -181,7 +185,7 @@ async function importar(e){try{
   if(!nom||!o.DNI){mal.push(`Fila ${i+2}: falta DNI o APELLIDOS Y NOMBRES`);continue}
   if(!grado){mal.push(`Fila ${i+2}: el grado "${o.GRADO||""}" no corresponde a ${niv}`);continue}
   const res=await registrar(niv,o.DNI,nom,grado,o.SECCION||"",o.EDAD||"",o.HERMANOS||"");
-  if(res==="error")break;if(res==="nuevo")n++;else ya++}
+  if(res==="error")break;if(res==="nuevo")n++;else if(res==="otro")mal.push(`Fila ${i+2}: ese DNI tiene una ficha de otro nivel`);else ya++}
  alert(`${n} estudiantes importados`+(ya?`\n${ya} ya tenían ficha con datos y no se cambiaron`:"")+(mal.length?"\n\n"+mal.slice(0,8).join("\n"):""));inicio()}
  catch(err){alert("No se pudo leer el archivo.\n"+err.message)}}
 
@@ -190,6 +194,7 @@ async function agregar(){
  if(!niv||!v("#m_dni")||!v("#m_nom")||!v("#m_gra"))return alert("Completa nivel, DNI, apellidos y nombres, y grado.");
  const res=await registrar(niv,v("#m_dni"),v("#m_nom").toUpperCase(),v("#m_gra"),v("#m_sec").toUpperCase(),v("#m_eda"),v("#m_her"));
  if(res==="existe")return alert("Ese DNI ya tiene una ficha con datos.");
+ if(res==="otro")return alert("Ese DNI ya tiene una ficha de otro nivel. Comunícate con el administrador.");
  if(res==="nuevo"){alert("Estudiante agregado.");filtro="";inicio();$("#niv").value=niv;$("#niv").onchange()}}
 
 function plantilla(){const wb=XLSX.utils.book_new();
@@ -211,15 +216,16 @@ async function eliminar(id){const f=lista.find(f=>f.id===id);
 
 async function panel(){try{x=null;
  const l=(await F.getDocs(F.collection(db,"docentes"))).docs.map(d=>({id:d.id,...d.data()}));
- app.innerHTML=`<button class="s" data-do="volver">Volver a mis fichas</button><div class="c"><h3>Nuevo docente</h3><label>Nombre</label><input id="dn"><label>Correo</label><input id="dc" type="email"><label>Clave inicial (mínimo 6 caracteres)</label><input id="dp"><p><button data-do="crear">Crear cuenta</button></p></div>
- <div class="c"><h3>Docentes (${l.length})</h3><div class="t"><table>${l.map(d=>`<tr><td>${esc(d.nombre)}<br>${esc(d.correo)}</td><td>${d.activo?"Activo":"Suspendido"}</td><td><button class="s" data-do="estado" data-v="${esc(d.id)}" data-k="${d.activo?"":"1"}">${d.activo?"Suspender":"Activar"}</button><button class="s" data-do="reset" data-v="${esc(d.correo)}">Enviar cambio de clave</button></td></tr>`).join("")}</table></div></div>`}catch(e){aviso(e)}}
+ app.innerHTML=`<button class="s" data-do="volver">Volver a mis fichas</button><div class="c"><h3>Nuevo docente</h3><label>Nombre</label><input id="dn"><label>Correo</label><input id="dc" type="email"><label>Clave inicial (mínimo 6 caracteres)</label><input id="dp"><label>Nivel de acceso</label><select id="dnv"><option value="">Elige el nivel</option>${Object.keys(NIV).map(n=>`<option>${n}</option>`).join("")}</select><p><button data-do="crear">Crear cuenta</button></p></div>
+ <div class="c"><h3>Docentes (${l.length})</h3><div class="t"><table>${l.map(d=>`<tr><td>${esc(d.nombre)}<br>${esc(d.correo)}</td><td>${d.activo?"Activo":"Suspendido"}</td><td><select class="dniv" data-id="${esc(d.id)}" aria-label="Nivel de acceso"><option value="">Los 3 niveles</option>${Object.keys(NIV).map(n=>`<option ${d.nivel===n?"selected":""}>${n}</option>`).join("")}</select></td><td><button class="s" data-do="estado" data-v="${esc(d.id)}" data-k="${d.activo?"":"1"}">${d.activo?"Suspender":"Activar"}</button><button class="s" data-do="reset" data-v="${esc(d.correo)}">Enviar cambio de clave</button></td></tr>`).join("")}</table></div></div>`;
+ app.querySelectorAll(".dniv").forEach(q=>q.onchange=async()=>{try{await F.setDoc(F.doc(db,"docentes",q.dataset.id),{nivel:q.value},{merge:true});alert("Nivel guardado. Se aplica cuando el docente vuelva a ingresar.")}catch(e){aviso(e);panel()}})}catch(e){aviso(e)}}
 async function crear(){
- const nombre=$("#dn").value.trim(),correo=$("#dc").value.trim(),clave=$("#dp").value;
- if(!nombre||!correo||clave.length<6)return alert("Completa nombre, correo y una clave de 6 caracteres o más.");
+ const nombre=$("#dn").value.trim(),correo=$("#dc").value.trim(),clave=$("#dp").value,nivel=$("#dnv").value;
+ if(!nombre||!correo||clave.length<6||!nivel)return alert("Completa nombre, correo, nivel y una clave de 6 caracteres o más.");
  try{const au=otra||(otra=B.getAuth(A.initializeApp(firebaseConfig,"alta")));
   await B.setPersistence(au,B.inMemoryPersistence);
   const c=await B.createUserWithEmailAndPassword(au,correo,clave);
-  await F.setDoc(F.doc(db,"docentes",c.user.uid),{nombre,correo,activo:true});
+  await F.setDoc(F.doc(db,"docentes",c.user.uid),{nombre,correo,nivel,activo:true});
   await B.signOut(au);alert("Cuenta creada. Entrega el correo y la clave al docente.");panel()}
  catch(e){alert(e.code==="auth/email-already-in-use"?"Ese correo ya tiene una cuenta.":"No se pudo crear: "+e.message)}}
 
