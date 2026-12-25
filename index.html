@@ -67,6 +67,41 @@ td button{padding:6px 11px;font-size:13px}td select{min-width:150px;padding:7px 
 .portada{box-shadow:0 20px 50px #0f172a1f;border-radius:20px}.portada .entrar input{margin-bottom:2px}.portada label{color:#dbe6ff}.portada h3:before{display:none}
 @media(max-width:640px){.c{padding:18px}.res{gap:8px}.res div{padding:10px}.res b{font-size:24px}}
 
+/* vista del docente y llenado */
+.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--b);border-radius:14px;padding:6px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:140px;border:0;box-shadow:none;margin:0}
+.oc{display:none}
+.fcab{background:linear-gradient(120deg,#132247,#2a50a6);color:#fff;border-radius:16px;padding:20px 24px;margin-bottom:18px}
+.fcab h2{margin:8px 0 2px;font:700 23px Bitter,Georgia,serif}.fcab p{margin:0;opacity:.85}
+.av{height:8px;background:#ffffff33;border-radius:9px;margin-top:14px;overflow:hidden}.av i{display:block;height:100%;background:#4ade80}
+.fl{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px;align-items:start}
+.lat{position:sticky;top:12px;background:#fff;border:1px solid var(--b);border-radius:16px;padding:8px;display:flex;flex-direction:column}
+.lat button{text-align:left;border:0;box-shadow:none;margin:2px 0}
+.lat button.hecho:after{content:"✓";float:right;color:#16a34a}.lat button.on:after{color:#fff}
+.item{border:1px solid var(--b);border-radius:14px;padding:14px 16px;margin-bottom:14px;background:#fbfcff}.item>label:first-child{margin-top:0;font-size:15px;color:var(--a)}
+.item input,.item textarea{margin-top:8px}
+button[data-do=op]{min-width:52px;border-radius:99px}
+button.f{border-radius:99px}
+.pie{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--b);padding-top:16px;margin-top:20px}
+@media(max-width:760px){.fl{grid-template-columns:1fr}.lat{position:static;flex-direction:row;overflow-x:auto}.lat button{white-space:nowrap}}
+/* acabado general */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
+@media screen{
+body{font-family:'Plus Jakarta Sans',"Segoe UI",sans-serif;font-size:15px;background:radial-gradient(1100px 420px at 50% -80px,#dbe7ff,transparent),#f5f7fb;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#ffffffee;color:#17284f;border-bottom:1px solid #e2e8f0;box-shadow:0 2px 14px #0f172a0d;backdrop-filter:blur(8px)}
+header strong,h3,.cab h2,.fcab h2,.res b{font-family:'Plus Jakarta Sans',"Segoe UI",sans-serif;font-weight:800;letter-spacing:-.015em}
+header .marca img{box-shadow:0 0 0 1px #e2e8f0}header .marca small{color:#64748b}
+.lat{top:92px}
+button{padding:10px 17px}button:not(.s):not(.del):not(.f){background-image:linear-gradient(#ffffff1f,#ffffff00)}
+input,select,textarea{padding:12px 14px}
+.c{border:1px solid #e6ebf4;box-shadow:0 14px 40px -22px #1e3a8a40}
+.tabs{box-shadow:0 10px 30px -22px #1e3a8a66}
+.res div{border-top-width:1px;border-left:5px solid var(--r);box-shadow:0 14px 34px -24px #1e3a8a66}.res .ok{border-left-color:#16a34a}.res .pe{border-left-color:#f59e0b}
+.portada{margin-top:6vh;border:0;box-shadow:0 40px 80px -30px #1e3a8a73}
+.portada>div{padding:44px 38px}.portada .entrar{background:linear-gradient(155deg,#17306a,#2f5fd0);display:flex;flex-direction:column;justify-content:center}
+.portada .entrar h3{font-size:24px}.portada .entrar input{background:#fff;color:#17284f}
+.portada button{padding:13px;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -102,6 +137,8 @@ const MAS={Inicial:{fo:["Explora y manipula materiales con interés","Sigue indi
  ne:["Necesita mejorar su ortografía y puntuación","Requiere fortalecer la producción de textos","Se distrae con facilidad","Necesita practicar las operaciones básicas","Muestra inseguridad ante tareas nuevas"],
  re:["Participa activamente en los juegos","Apoya a quienes tienen dificultades","Está aprendiendo a respetar turnos y opiniones"],ap:["Instrucciones por pasos","Trabajo en parejas con un compañero tutor","Más tiempo para culminar sus actividades","Participación oral progresiva"]}};
 for(const n in MAS)for(const k in MAS[n])NIV[n][k].push(...MAS[n][k]);
+const FA={"Matemática": [["Resuelve problemas con estrategias propias", "Calcula con seguridad", "Explica sus procedimientos"], ["Necesita reforzar las operaciones básicas", "Le cuesta comprender el enunciado de los problemas"], ["Material concreto y representaciones gráficas", "Resolver problemas por pasos"], ["Practicar resolución de problemas de su contexto"]], "Comunicación": [["Expresa sus ideas con claridad", "Lee con interés", "Produce textos con creatividad"], ["Necesita fortalecer la comprensión lectora", "Requiere mejorar ortografía y coherencia"], ["Lectura guiada con preguntas", "Planificar y revisar sus textos"], ["Mantener un plan de lectura diaria"]], "Educación Física": [["Muestra buena coordinación motriz", "Participa con entusiasmo en los juegos", "Respeta las reglas y coopera con su equipo"], ["Necesita fortalecer su coordinación y equilibrio", "Se cansa con facilidad en actividades físicas", "Evita participar en juegos grupales"], ["Actividades graduadas según su ritmo", "Roles que favorezcan su participación"], ["Promover actividad física y hábitos saludables"]], "Inglés": [["Participa en diálogos sencillos", "Reconoce vocabulario con facilidad"], ["Muestra inseguridad al hablar en inglés", "Necesita ampliar su vocabulario"], ["Apoyos visuales y audios", "Práctica oral en parejas"], ["Practicar vocabulario y escucha con frecuencia"]], "Arte": [["Crea con originalidad", "Explora diversos materiales y lenguajes artísticos"], ["Necesita confianza para mostrar sus creaciones", "Requiere apoyo para concluir sus proyectos"], ["Modelar técnicas paso a paso", "Ofrecer opciones de materiales"], ["Dar continuidad a sus talentos artísticos"]], "Ciencia y Tecnología": [["Muestra curiosidad y formula preguntas", "Registra lo que observa"], ["Necesita apoyo para plantear hipótesis", "Requiere mejorar la explicación de sus conclusiones"], ["Experiencias guiadas", "Fichas de registro sencillas"], ["Fomentar la indagación a partir de su entorno"]], "Personal Social": [["Participa en los acuerdos de convivencia", "Valora su identidad y su comunidad"], ["Necesita apoyo para expresar sus emociones", "Le cuesta respetar acuerdos"], ["Diálogo y ejemplos cercanos", "Trabajo cooperativo"], ["Reforzar la convivencia y la autonomía"]], "Psicomotriz": [["Coordina sus movimientos con seguridad", "Explora el espacio con confianza"], ["Necesita fortalecer su motricidad fina", "Requiere apoyo en equilibrio y coordinación"], ["Juegos motores graduados", "Actividades de manipulación"], ["Continuar con juegos que fortalezcan su motricidad"]], "Ciencias Sociales": [["Analiza hechos históricos con interés", "Ubica lugares y procesos"], ["Necesita apoyo para interpretar fuentes", "Le cuesta ordenar hechos en el tiempo"], ["Líneas de tiempo y mapas", "Lectura guiada de fuentes"], ["Fortalecer el análisis de fuentes"]], "Desarrollo Personal, Ciudadanía y Cívica": [["Argumenta con respeto", "Asume compromisos con su grupo"], ["Necesita apoyo para regular sus emociones", "Participa poco en los debates"], ["Casos y diálogo guiado", "Tutoría"], ["Continuar el acompañamiento socioemocional"]], "Educación para el Trabajo": [["Propone ideas de emprendimiento", "Cumple sus tareas en el equipo"], ["Necesita organizar mejor sus proyectos", "Requiere apoyo en herramientas digitales"], ["Cronogramas y roles claros", "Demostraciones prácticas"], ["Dar continuidad a su proyecto de emprendimiento"]], "Educación Religiosa": [["Muestra solidaridad y respeto", "Reflexiona sobre sus acciones"], ["Necesita apoyo para expresar sus reflexiones", "Participa poco en actividades grupales"], ["Ejemplos de la vida diaria", "Diálogo en grupos pequeños"], ["Seguir fortaleciendo valores de convivencia"]], "Arte y Cultura": [["Crea con originalidad", "Explora diversos materiales y lenguajes artísticos"], ["Necesita confianza para mostrar sus creaciones", "Requiere apoyo para concluir sus proyectos"], ["Modelar técnicas paso a paso", "Ofrecer opciones de materiales"], ["Dar continuidad a sus talentos artísticos"]]};
+const mia=()=>{const a=cfg.miArea?.[x.nivel];return a&&areas(x.nivel).some(([q])=>q===a)?a:""};
 let cfg={colegio:"",logo:"",areas:{}};
 const areas=n=>{const m=cfg.areas[n]||[];return[...NIV[n].a.map((a,i)=>[a,i]).filter(([a])=>a&&!m.some(y=>y.toLowerCase()===a.toLowerCase())),...m.map(a=>[a,"_"+a])]};
 async function guardarCfg(){if(demo)return;try{await F.setDoc(F.doc(db,"config",uid),cfg)}catch(e){aviso(e)}}
@@ -171,13 +208,15 @@ async function cargar(){
  if(nivelAsig){ocultas=lista.filter(f=>f.nivel!==nivelAsig).map(f=>f.id);lista=lista.filter(f=>f.nivel===nivelAsig)}
  inicio()}
 
-function inicio(){x=null;
+let vista="";
+function inicio(){x=null;const vs=vista||(lista.length?"alumnos":"agregar");
  const ver=lista.filter(f=>!filtro||`${f.nivel} ${f.grado} ${f.sec}`===filtro);
  const grupos=[...new Set(lista.map(f=>`${f.nivel} ${f.grado} ${f.sec}`))].sort();
  app.innerHTML=`${admin?`<p><button data-do="panel">Panel de docentes</button></p>`:""}<div class="cab"><div><h2>${admin?"Panel del administrador":"Panel del docente"}</h2><p>${esc(cfg.docente||cfg.colegio||"Completa los datos de tu colegio para empezar")}${nivelAsig?" · Nivel "+nivelAsig:""}</p></div></div>
  <div class="res"><div><b>${lista.length}</b>Estudiantes</div><div class="ok"><b>${lista.filter(f=>f.ok).length}</b>Fichas completas</div><div class="pe"><b>${lista.filter(f=>!f.ok).length}</b>Pendientes</div></div>
- <div class="c"><h3>Mi colegio</h3><div class="g2"><div><label>Nombre del colegio</label><input id="col" value="${esc(cfg.colegio)}"></div><div><label>Nombre del docente</label><input id="doc" autocomplete="name" maxlength="80" placeholder="Nombres y apellidos" value="${esc(cfg.docente)}"></div><div><label>Insignia (imagen)</label><input type="file" id="ins" accept="image/*">${cfg.logo?`<p><img src="${esc(cfg.logo)}" alt="Insignia" height="70"></p>`:""}<p><label><input type="checkbox" id="sub" style="width:auto" ${cfg.sub?"checked":""}> Incluir firma del subdirector(a)</label></p></div></div></div>
- <div class="c"><h3>Importar estudiantes</h3>
+ <nav class="tabs">${[["alumnos","Mis estudiantes"],["agregar","Agregar estudiantes"],["colegio","Mi colegio"]].map(([k,t])=>`<button class="${vs===k?"on":"s"}" data-do="vista" data-v="${k}">${t}</button>`).join("")}</nav>
+ <div class="c ${vs==="colegio"?"":"oc"}"><h3>Mi colegio</h3><div class="g2"><div><label>Nombre del colegio</label><input id="col" value="${esc(cfg.colegio)}"></div><div><label>Nombre del docente</label><input id="doc" autocomplete="name" maxlength="80" placeholder="Nombres y apellidos" value="${esc(cfg.docente)}"></div><div><label>Insignia (imagen)</label><input type="file" id="ins" accept="image/*">${cfg.logo?`<p><img src="${esc(cfg.logo)}" alt="Insignia" height="70"></p>`:""}<p><label><input type="checkbox" id="sub" style="width:auto" ${cfg.sub?"checked":""}> Incluir firma del subdirector(a)</label></p></div></div></div>
+ <div class="c ${vs==="agregar"?"":"oc"}"><h3>Importar estudiantes</h3>
  <p>Excel con columnas: DNI, APELLIDOS Y NOMBRES, GRADO, SECCIÓN (opcional: EDAD, HERMANOS). El grado puede ser PRIMERO, 1 o 1.°.</p><button class="s" data-do="plantilla">Descargar plantilla</button>
  <label>Nivel</label><select id="niv">${nivelAsig?"":`<option value="">Elige el nivel</option>`}${(nivelAsig?[nivelAsig]:Object.keys(NIV)).map(n=>`<option>${n}</option>`).join("")}</select>
  <label>Archivo Excel</label><input type="file" id="xl" accept=".xlsx,.xls">
@@ -186,7 +225,7 @@ function inicio(){x=null;
  <label>Grado</label><select id="m_gra"><option value="">Elige primero el nivel</option></select>
  <label>Sección</label><input id="m_sec"><label>Edad</label><input id="m_eda" inputmode="numeric"><label>Número de hermanos y lugar que ocupa</label><input id="m_her">
  <p><button data-do="agregar">Agregar estudiante</button></p></details></div>
- <div class="c"><h3>Mis estudiantes</h3><label>Grado y sección</label><select id="fil"><option value="">Todos</option>${grupos.map(g=>`<option ${g===filtro?"selected":""}>${esc(g)}</option>`).join("")}</select>
+ <div class="c ${vs==="alumnos"?"":"oc"}"><h3>Mis estudiantes</h3><label>Grado y sección</label><select id="fil"><option value="">Todos</option>${grupos.map(g=>`<option ${g===filtro?"selected":""}>${esc(g)}</option>`).join("")}</select>
  <p>${ver.filter(f=>f.ok).length} de ${ver.length} fichas completas</p>
  <button data-do="todos">Anexo 3 de todos en PDF</button><button class="s" data-do="word">Anexo 3 de todos en Word</button>
  <div class="t"><table><tr><th>Estudiante</th><th>Grado</th><th>Estado</th><th></th></tr>${ver.map(f=>`<tr><td>${esc(f.nom)}</td><td>${esc(f.grado+" "+f.sec)}</td><td><span class="pill ${f.ok?"ok":"pe"}">${f.ok?"Completa":"Pendiente"}</span></td><td><button data-do="abrir" data-v="${esc(f.id)}">Llenar</button><button class="s" data-do="uno" data-v="${esc(f.id)}">PDF</button><button class="s" data-do="word1" data-v="${esc(f.id)}">Word</button><button class="s del" data-do="eliminar" data-v="${esc(f.id)}">Eliminar</button></td></tr>`).join("")}</table></div></div>`;
@@ -270,18 +309,21 @@ async function crear(){
  catch(e){alert(e.code==="auth/email-already-in-use"?"Ese correo ya tiene una cuenta.":"No se pudo crear: "+e.message)}}
 
 function ficha(){
- const N=NIV[x.nivel];let h="";
+ const m=mia(),P=FA[m],N=P?{...NIV[x.nivel],fo:P[0],ne:P[1],ap:P[2]}:NIV[x.nivel];let h="";
  if(paso==0)h=campo("nom","Apellidos y nombres")+campo("edad","Edad")+campo("grado","Grado cursado")+campo("sec","Sección")+campo("her","Número de hermanos y lugar que ocupa")+txt("info","Información familiar relevante")+txt("cont","Dato de contacto de los padres");
- if(paso==1)h=FAM.map(([k,t,l,m])=>`<label>${t}</label>${ops(k,l,m)}<input data-k="${k}_o" placeholder="Observación" value="${esc(x.r[k+"_o"])}">`).join("");
+ if(paso==1)h=FAM.map(([k,t,l,m])=>`<div class="item"><label>${t}</label>${ops(k,l,m)}<input data-k="${k}_o" placeholder="Observación" value="${esc(x.r[k+"_o"])}"></div>`).join("");
  if(paso==2)h=txt("fort","Fortalezas, cualidades o intereses",N.fo)+txt("deb","Debilidades, limitaciones o necesidades",N.ne)+txt("rel","Relación con sus compañeros",N.re);
- if(paso==3)h="<p>Marca la calificación y edita la descripción con los logros reales. Las áreas que dejes vacías no se imprimen. Para desmarcar, vuelve a pulsar la letra.</p>"+areas(x.nivel).map(([a,i])=>`<label>${esc(a)}</label>${ops("n"+i,N.e)}${String(i)[0]==="_"?`<button class="s f" data-do="quitar" data-v="${esc(a)}">Quitar área</button>`:""}${conclusiones(x.nivel,a,x.r["n"+i]).map(c=>`<button class="s f" data-do="conc" data-k="d${esc(i)}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}<textarea data-k="d${esc(i)}">${esc(x.r["d"+i])}</textarea>`).join("")+`<label>Agregar otra área o taller</label><input id="na" placeholder="Ejemplo: Tutoría"><button data-do="area">Agregar área</button>`;
- if(paso==4)h=ASI.map(([k,t])=>`<label>${t}</label>${ops(k,FR)}<input data-k="${k}_o" placeholder="Describa brevemente" value="${esc(x.r[k+"_o"])}">`).join("");
+ if(paso==3)h="<p>Marca la calificación y edita la descripción con los logros reales. Las áreas que dejes vacías no se imprimen. Para desmarcar, vuelve a pulsar la letra.</p>"+areas(x.nivel).filter(([a])=>!m||a===m).map(([a,i])=>`<div class="item"><label>${esc(a)}</label>${ops("n"+i,N.e)}${String(i)[0]==="_"?`<button class="s f" data-do="quitar" data-v="${esc(a)}">Quitar área</button>`:""}${conclusiones(x.nivel,a,x.r["n"+i]).map(c=>`<button class="s f" data-do="conc" data-k="d${esc(i)}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}<textarea data-k="d${esc(i)}">${esc(x.r["d"+i])}</textarea></div>`).join("")+`<label>Agregar otra área o taller</label><input id="na" placeholder="Ejemplo: Tutoría"><button data-do="area">Agregar área</button>`;
+ if(paso==4)h=ASI.map(([k,t])=>`<div class="item"><label>${t}</label>${ops(k,FR)}<input data-k="${k}_o" placeholder="Describa brevemente" value="${esc(x.r[k+"_o"])}"></div>`).join("");
  if(paso==5)h=`<label>Nota de conducta (en números, de 0 a 20)</label><input data-k="nota" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="Ejemplo: 16" value="${esc(x.r.nota)}">`+txt("cond","Descripción de la conducta",CONDUCTA);
  if(paso==6)h=txt("barr","Barrera educativa que enfrenta",BAR)+txt("apoyo","Apoyo educativo que requiere",N.ap);
- if(paso==7)h=txt("rec","Recomendaciones para el nuevo grado",[...REC,...(N.rc||[])]);
- app.innerHTML=`<div class="c"><button class="s" data-do="volver">Volver a la lista</button><button class="s" data-do="uno" data-v="${esc(x.id)}">Anexo 3 en PDF</button><button class="s" data-do="word1" data-v="${esc(x.id)}">Anexo 3 en Word</button><h3>${esc(x.nom)} (${x.nivel})</h3>${PASOS.map((p,i)=>`<button class="${i==paso?"on":"s"}" data-do="paso" data-v="${i}">${p}</button>`).join("")}</div>
- <div class="c">${h}<p>${paso?`<button class="s" data-do="paso" data-v="${paso-1}">Anterior</button>`:""}${paso<7?`<button data-do="paso" data-v="${paso+1}">Guardar y seguir</button>`:`<button data-do="fin">Guardar ficha completa</button><button class="s" data-do="copiar">Aplicar asistencia a todo el salón</button>`}</p></div>`}
+ if(paso==7)h=txt("rec","Recomendaciones para el nuevo grado",P?P[3]:[...REC,...(N.rc||[])]);
+ const hecho=[["nom"],["viv","par","com","afe","apo"],["fort","deb","rel"],areas(x.nivel).map(([,i])=>"n"+i),["as","pu","ju"],["nota","cond"],["barr","apoyo"],["rec"]].map((l,i)=>i?l.some(k=>[].concat(x.r[k]||[]).length):!!x.nom);
+ app.innerHTML=`<div class="fcab"><button class="s" data-do="volver">← Mis estudiantes</button><button class="s" data-do="uno" data-v="${esc(x.id)}">Anexo 3 en PDF</button><button class="s" data-do="word1" data-v="${esc(x.id)}">Anexo 3 en Word</button><h2>${esc(x.nom)}</h2><p>${esc(x.nivel+" · "+x.grado+" "+x.sec)} · ${hecho.filter(Boolean).length} de 8 apartados con datos</p><div class="av"><i style="width:${hecho.filter(Boolean).length*12.5}%"></i></div></div>
+ <div class="fl"><nav class="lat">${PASOS.map((p,i)=>`<button class="${i==paso?"on":"s"}${hecho[i]?" hecho":""}" data-do="paso" data-v="${i}">${p}</button>`).join("")}</nav>
+ <div class="c"><h3>${PASOS[paso]}</h3><div class="item"><label for="mia">Área que enseño (opcional)</label><select id="mia"><option value="">Todas las áreas</option>${areas(x.nivel).map(([a])=>`<option ${a===m?"selected":""}>${esc(a)}</option>`).join("")}</select></div>${h}<div class="pie"><span>${paso?`<button class="s" data-do="paso" data-v="${paso-1}">Anterior</button>`:""}</span><span>${paso<7?`<button data-do="paso" data-v="${paso+1}">Guardar y seguir</button>`:`<button class="s" data-do="copiar">Aplicar asistencia a todo el salón</button><button data-do="fin">Guardar ficha completa</button>`}</span></div></div></div>`}
 
+document.addEventListener("change",async e=>{if(e.target.id!=="mia"||!x)return;cfg.miArea={...cfg.miArea,[x.nivel]:e.target.value};await guardarCfg();ficha()});
 function hoja(f){
  const r=f.r,v=t=>esc(t).replace(/\n/g,"<br>");
  const AZ="#1f3a70",CE="#1d7cd9",CL="#eaf2fd",BD="#b7cbea";
@@ -322,6 +364,7 @@ document.addEventListener("change",e=>{if(x&&(e.target.dataset.k||e.target.datas
 document.addEventListener("click",async e=>{
  const b=e.target.closest("[data-do]");if(!b)return;const{do:a,k,v,m}=b.dataset;
  if(a==="abrir"){x=lista.find(f=>f.id===v);paso=0;ficha()}
+ if(a==="vista"){vista=v;inicio()}
  if(a==="volver")inicio();
  if(a==="paso"){await guardar(x);paso=+v;ficha();scrollTo(0,0)}
  if(a==="conc"){const t=(x.r[k]||"").trim(),auto=esAuto(t);x.r[k]=!t||auto?v:t+" "+v;await guardar(x);ficha()}
