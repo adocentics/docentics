@@ -31,6 +31,42 @@ th{background:#dfeafa}
 .portada>div{padding:32px}.portada .logo{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-bottom:8px solid var(--r)}
 .portada .logo img{width:100%;max-width:320px}.portada .logo p{color:var(--a);font-weight:700}.portada .entrar{background:var(--a);color:#fff}.portada h3{color:#fff}.portada button{width:100%;margin:20px 0 0;background:var(--r);border-color:var(--r)}
 @media(max-width:640px){.portada{grid-template-columns:1fr}}
+/* Diseño de las pantallas internas */
+:root{--a:#17284f;--r:#2563eb;--f:#f3f6fb;--b:#e0e7f2;--o:#3b82f6;--g:#64748b}
+body{background:var(--f);color:#1e293b}
+header{background:linear-gradient(120deg,#132247,#22408a);border-bottom:0;padding-top:16px;padding-bottom:16px;box-shadow:0 4px 18px #13224733}
+#u{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+main{max-width:1060px;padding:24px 16px 48px}
+.c{border-radius:16px;padding:24px;box-shadow:0 1px 2px #0f172a0a,0 8px 24px #0f172a0a;margin-bottom:20px}
+h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+h3:before{content:"";width:5px;height:20px;border-radius:4px;background:var(--r);flex:none}
+button{border-radius:10px;font-weight:700;font-size:14px;transition:.15s;box-shadow:0 1px 2px #0f172a14}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button.s{border-color:#cbd5e1;color:var(--a)}button.s:hover{border-color:var(--r);color:var(--r)}
+button.on{background:var(--r);border-color:var(--r)}button.on:hover{color:#fff}
+button.f{font-weight:400;font-size:13px;box-shadow:none;background:#f8fafc}
+button.del{color:#b91c1c;border-color:#fecaca}button.del:hover{background:#fef2f2;color:#991b1b;border-color:#f87171}
+input,select,textarea{border-radius:10px;border-color:#d5deeb;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--r);box-shadow:0 0 0 4px #2563eb1f;outline:0}
+input[type=file]{border-style:dashed;background:#f8fafc}
+label{font-size:13px;color:#475569;margin:14px 0 6px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 18px}.g2>.todo{grid-column:1/-1}
+.ayuda{color:var(--g);font-size:14px;margin:0 0 10px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cab h2{font:700 26px Bitter,Georgia,serif;color:var(--a);margin:0}.cab p{margin:2px 0 0;color:var(--g)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.res div{background:#fff;border:1px solid var(--b);border-top:4px solid var(--r);border-radius:14px;padding:14px 18px;color:var(--g);font-size:13px}
+.res b{display:block;font-size:30px;line-height:1.1;color:var(--a)}.res .ok{border-top-color:#16a34a}.res .pe{border-top-color:#f59e0b}
+details{margin-top:16px;border:1px solid var(--b);border-radius:12px;padding:12px 16px;background:#f8fafc}summary{cursor:pointer;color:var(--a)}
+.t{margin-top:12px;border:1px solid var(--b);border-radius:12px}
+th{background:#f1f5fb;color:#475569;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td,th{padding:12px 14px}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#f8faff}
+td button{padding:6px 11px;font-size:13px}td select{min-width:150px;padding:7px 10px}
+.pill{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.ok{background:#dcfce7;color:#166534}.pill.pe{background:#fef3c7;color:#92400e}.pill.no{background:#fee2e2;color:#991b1b}
+.portada{box-shadow:0 20px 50px #0f172a1f;border-radius:20px}.portada .entrar input{margin-bottom:2px}.portada label{color:#dbe6ff}.portada h3:before{display:none}
+@media(max-width:640px){.c{padding:18px}.res{gap:8px}.res div{padding:10px}.res b{font-size:24px}}
+
 </style>
 </head>
 <body>
@@ -138,7 +174,9 @@ async function cargar(){
 function inicio(){x=null;
  const ver=lista.filter(f=>!filtro||`${f.nivel} ${f.grado} ${f.sec}`===filtro);
  const grupos=[...new Set(lista.map(f=>`${f.nivel} ${f.grado} ${f.sec}`))].sort();
- app.innerHTML=`${admin?`<p><button data-do="panel">Panel de docentes</button></p>`:""}<div class="c"><h3>Mi colegio</h3><label>Nombre del colegio</label><input id="col" value="${esc(cfg.colegio)}"><label>Nombre del docente</label><input id="doc" autocomplete="name" maxlength="80" placeholder="Nombres y apellidos" value="${esc(cfg.docente)}"><label>Insignia (imagen)</label><input type="file" id="ins" accept="image/*">${cfg.logo?`<p><img src="${esc(cfg.logo)}" alt="Insignia" height="70"></p>`:""}<p><label><input type="checkbox" id="sub" style="width:auto" ${cfg.sub?"checked":""}> Incluir firma del subdirector(a)</label></p></div>
+ app.innerHTML=`${admin?`<p><button data-do="panel">Panel de docentes</button></p>`:""}<div class="cab"><div><h2>${admin?"Panel del administrador":"Panel del docente"}</h2><p>${esc(cfg.docente||cfg.colegio||"Completa los datos de tu colegio para empezar")}${nivelAsig?" · Nivel "+nivelAsig:""}</p></div></div>
+ <div class="res"><div><b>${lista.length}</b>Estudiantes</div><div class="ok"><b>${lista.filter(f=>f.ok).length}</b>Fichas completas</div><div class="pe"><b>${lista.filter(f=>!f.ok).length}</b>Pendientes</div></div>
+ <div class="c"><h3>Mi colegio</h3><div class="g2"><div><label>Nombre del colegio</label><input id="col" value="${esc(cfg.colegio)}"></div><div><label>Nombre del docente</label><input id="doc" autocomplete="name" maxlength="80" placeholder="Nombres y apellidos" value="${esc(cfg.docente)}"></div><div><label>Insignia (imagen)</label><input type="file" id="ins" accept="image/*">${cfg.logo?`<p><img src="${esc(cfg.logo)}" alt="Insignia" height="70"></p>`:""}<p><label><input type="checkbox" id="sub" style="width:auto" ${cfg.sub?"checked":""}> Incluir firma del subdirector(a)</label></p></div></div></div>
  <div class="c"><h3>Importar estudiantes</h3>
  <p>Excel con columnas: DNI, APELLIDOS Y NOMBRES, GRADO, SECCIÓN (opcional: EDAD, HERMANOS). El grado puede ser PRIMERO, 1 o 1.°.</p><button class="s" data-do="plantilla">Descargar plantilla</button>
  <label>Nivel</label><select id="niv">${nivelAsig?"":`<option value="">Elige el nivel</option>`}${(nivelAsig?[nivelAsig]:Object.keys(NIV)).map(n=>`<option>${n}</option>`).join("")}</select>
@@ -148,10 +186,10 @@ function inicio(){x=null;
  <label>Grado</label><select id="m_gra"><option value="">Elige primero el nivel</option></select>
  <label>Sección</label><input id="m_sec"><label>Edad</label><input id="m_eda" inputmode="numeric"><label>Número de hermanos y lugar que ocupa</label><input id="m_her">
  <p><button data-do="agregar">Agregar estudiante</button></p></details></div>
- <div class="c"><label>Grado y sección</label><select id="fil"><option value="">Todos</option>${grupos.map(g=>`<option ${g===filtro?"selected":""}>${esc(g)}</option>`).join("")}</select>
+ <div class="c"><h3>Mis estudiantes</h3><label>Grado y sección</label><select id="fil"><option value="">Todos</option>${grupos.map(g=>`<option ${g===filtro?"selected":""}>${esc(g)}</option>`).join("")}</select>
  <p>${ver.filter(f=>f.ok).length} de ${ver.length} fichas completas</p>
  <button data-do="todos">Anexo 3 de todos en PDF</button><button class="s" data-do="word">Anexo 3 de todos en Word</button>
- <div class="t"><table><tr><th>Estudiante</th><th>Grado</th><th>Estado</th><th></th></tr>${ver.map(f=>`<tr><td>${esc(f.nom)}</td><td>${esc(f.grado+" "+f.sec)}</td><td>${f.ok?"Completa":"Pendiente"}</td><td><button data-do="abrir" data-v="${esc(f.id)}">Llenar</button><button class="s" data-do="uno" data-v="${esc(f.id)}">PDF</button><button class="s" data-do="word1" data-v="${esc(f.id)}">Word</button><button class="s" data-do="eliminar" data-v="${esc(f.id)}">Eliminar</button></td></tr>`).join("")}</table></div></div>`;
+ <div class="t"><table><tr><th>Estudiante</th><th>Grado</th><th>Estado</th><th></th></tr>${ver.map(f=>`<tr><td>${esc(f.nom)}</td><td>${esc(f.grado+" "+f.sec)}</td><td><span class="pill ${f.ok?"ok":"pe"}">${f.ok?"Completa":"Pendiente"}</span></td><td><button data-do="abrir" data-v="${esc(f.id)}">Llenar</button><button class="s" data-do="uno" data-v="${esc(f.id)}">PDF</button><button class="s" data-do="word1" data-v="${esc(f.id)}">Word</button><button class="s del" data-do="eliminar" data-v="${esc(f.id)}">Eliminar</button></td></tr>`).join("")}</table></div></div>`;
  $("#sub").onchange=e=>{cfg.sub=e.target.checked;guardarCfg()};
  $("#doc").onchange=e=>{cfg.docente=e.target.value=e.target.value.trim().replace(/\s+/g," ");guardarCfg()};
  $("#col").onchange=e=>{cfg.colegio=e.target.value;guardarCfg()};
@@ -216,8 +254,10 @@ async function eliminar(id){const f=lista.find(f=>f.id===id);
 
 async function panel(){try{x=null;
  const l=(await F.getDocs(F.collection(db,"docentes"))).docs.map(d=>({id:d.id,...d.data()}));
- app.innerHTML=`<button class="s" data-do="volver">Volver a mis fichas</button><div class="c"><h3>Nuevo docente</h3><label>Nombre</label><input id="dn"><label>Correo</label><input id="dc" type="email"><label>Clave inicial (mínimo 6 caracteres)</label><input id="dp"><label>Nivel de acceso</label><select id="dnv"><option value="">Elige el nivel</option>${Object.keys(NIV).map(n=>`<option>${n}</option>`).join("")}</select><p><button data-do="crear">Crear cuenta</button></p></div>
- <div class="c"><h3>Docentes (${l.length})</h3><div class="t"><table>${l.map(d=>`<tr><td>${esc(d.nombre)}<br>${esc(d.correo)}</td><td>${d.activo?"Activo":"Suspendido"}</td><td><select class="dniv" data-id="${esc(d.id)}" aria-label="Nivel de acceso"><option value="">Los 3 niveles</option>${Object.keys(NIV).map(n=>`<option ${d.nivel===n?"selected":""}>${n}</option>`).join("")}</select></td><td><button class="s" data-do="estado" data-v="${esc(d.id)}" data-k="${d.activo?"":"1"}">${d.activo?"Suspender":"Activar"}</button><button class="s" data-do="reset" data-v="${esc(d.correo)}">Enviar cambio de clave</button></td></tr>`).join("")}</table></div></div>`;
+ app.innerHTML=`<button class="s" data-do="volver">Volver a mis fichas</button><div class="cab"><div><h2>Panel de docentes</h2><p>Crea cuentas y asigna el nivel de acceso</p></div></div>
+ <div class="res"><div><b>${l.length}</b>Docentes</div><div class="ok"><b>${l.filter(d=>d.activo).length}</b>Activos</div><div class="pe"><b>${l.filter(d=>!d.activo).length}</b>Suspendidos</div></div>
+ <div class="c"><h3>Nuevo docente</h3><div class="g2"><div><label>Nombre</label><input id="dn"></div><div><label>Correo</label><input id="dc" type="email"></div><div><label>Clave inicial (mínimo 6 caracteres)</label><input id="dp"></div><div><label>Nivel de acceso</label><select id="dnv"><option value="">Elige el nivel</option>${Object.keys(NIV).map(n=>`<option>${n}</option>`).join("")}</select></div></div><p><button data-do="crear">Crear cuenta</button></p></div>
+ <div class="c"><h3>Docentes (${l.length})</h3><div class="t"><table><tr><th>Docente</th><th>Estado</th><th>Nivel</th><th>Acciones</th></tr>${l.map(d=>`<tr><td><b>${esc(d.nombre)}</b><br><span class="ayuda">${esc(d.correo)}</span></td><td><span class="pill ${d.activo?"ok":"no"}">${d.activo?"Activo":"Suspendido"}</span></td><td><select class="dniv" data-id="${esc(d.id)}" aria-label="Nivel de acceso"><option value="">Los 3 niveles</option>${Object.keys(NIV).map(n=>`<option ${d.nivel===n?"selected":""}>${n}</option>`).join("")}</select></td><td><button class="s" data-do="estado" data-v="${esc(d.id)}" data-k="${d.activo?"":"1"}">${d.activo?"Suspender":"Activar"}</button><button class="s" data-do="reset" data-v="${esc(d.correo)}">Enviar cambio de clave</button></td></tr>`).join("")}</table></div></div>`;
  app.querySelectorAll(".dniv").forEach(q=>q.onchange=async()=>{try{await F.setDoc(F.doc(db,"docentes",q.dataset.id),{nivel:q.value},{merge:true});alert("Nivel guardado. Se aplica cuando el docente vuelva a ingresar.")}catch(e){aviso(e);panel()}})}catch(e){aviso(e)}}
 async function crear(){
  const nombre=$("#dn").value.trim(),correo=$("#dc").value.trim(),clave=$("#dp").value,nivel=$("#dnv").value;
