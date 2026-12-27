@@ -6,7 +6,7 @@
 <title>Ficha de Trayectoria Educativa del Estudiante</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bitter:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bitter:wght@700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
 :root{--a:#233a70;--r:#1d7cd9;--f:#eef4fc;--b:#cbd9ee;--o:#1d7cd9}
 *{box-sizing:border-box}body{margin:0;font-family:'Atkinson Hyperlegible',"Segoe UI",sans-serif;background:var(--f);color:#17231f;line-height:1.45}
 header{background:var(--a);color:#fff;padding:22px max(18px,calc((100% - 952px)/2));border-bottom:6px solid var(--o);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -32,76 +32,60 @@ th{background:#dfeafa}
 .portada .logo img{width:100%;max-width:320px}.portada .logo p{color:var(--a);font-weight:700}.portada .entrar{background:var(--a);color:#fff}.portada h3{color:#fff}.portada button{width:100%;margin:20px 0 0;background:var(--r);border-color:var(--r)}
 @media(max-width:640px){.portada{grid-template-columns:1fr}}
 /* Diseño de las pantallas internas */
-:root{--a:#17284f;--r:#2563eb;--f:#f3f6fb;--b:#e0e7f2;--o:#3b82f6;--g:#64748b}
-body{background:var(--f);color:#1e293b}
-header{background:linear-gradient(120deg,#132247,#22408a);border-bottom:0;padding-top:16px;padding-bottom:16px;box-shadow:0 4px 18px #13224733}
-#u{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
-main{max-width:1060px;padding:24px 16px 48px}
-.c{border-radius:16px;padding:24px;box-shadow:0 1px 2px #0f172a0a,0 8px 24px #0f172a0a;margin-bottom:20px}
-h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
-h3:before{content:"";width:5px;height:20px;border-radius:4px;background:var(--r);flex:none}
-button{border-radius:10px;font-weight:700;font-size:14px;transition:.15s;box-shadow:0 1px 2px #0f172a14}
-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
-button.s{border-color:#cbd5e1;color:var(--a)}button.s:hover{border-color:var(--r);color:var(--r)}
-button.on{background:var(--r);border-color:var(--r)}button.on:hover{color:#fff}
-button.f{font-weight:400;font-size:13px;box-shadow:none;background:#f8fafc}
-button.del{color:#b91c1c;border-color:#fecaca}button.del:hover{background:#fef2f2;color:#991b1b;border-color:#f87171}
-input,select,textarea{border-radius:10px;border-color:#d5deeb;background:#fff}
-input:focus,select:focus,textarea:focus{border-color:var(--r);box-shadow:0 0 0 4px #2563eb1f;outline:0}
-input[type=file]{border-style:dashed;background:#f8fafc}
-label{font-size:13px;color:#475569;margin:14px 0 6px}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 18px}.g2>.todo{grid-column:1/-1}
-.ayuda{color:var(--g);font-size:14px;margin:0 0 10px}
-.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.cab h2{font:700 26px Bitter,Georgia,serif;color:var(--a);margin:0}.cab p{margin:2px 0 0;color:var(--g)}
-.res{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
-.res div{background:#fff;border:1px solid var(--b);border-top:4px solid var(--r);border-radius:14px;padding:14px 18px;color:var(--g);font-size:13px}
-.res b{display:block;font-size:30px;line-height:1.1;color:var(--a)}.res .ok{border-top-color:#16a34a}.res .pe{border-top-color:#f59e0b}
-details{margin-top:16px;border:1px solid var(--b);border-radius:12px;padding:12px 16px;background:#f8fafc}summary{cursor:pointer;color:var(--a)}
-.t{margin-top:12px;border:1px solid var(--b);border-radius:12px}
-th{background:#f1f5fb;color:#475569;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-td,th{padding:12px 14px}tr:last-child td{border-bottom:0}tbody tr:hover td{background:#f8faff}
-td button{padding:6px 11px;font-size:13px}td select{min-width:150px;padding:7px 10px}
-.pill{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
-.pill.ok{background:#dcfce7;color:#166534}.pill.pe{background:#fef3c7;color:#92400e}.pill.no{background:#fee2e2;color:#991b1b}
-.portada{box-shadow:0 20px 50px #0f172a1f;border-radius:20px}.portada .entrar input{margin-bottom:2px}.portada label{color:#dbe6ff}.portada h3:before{display:none}
-@media(max-width:640px){.c{padding:18px}.res{gap:8px}.res div{padding:10px}.res b{font-size:24px}}
-
-/* vista del docente y llenado */
-.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--b);border-radius:14px;padding:6px;margin-bottom:18px;flex-wrap:wrap}
-.tabs button{flex:1;min-width:140px;border:0;box-shadow:none;margin:0}
-.oc{display:none}
-.fcab{background:linear-gradient(120deg,#132247,#2a50a6);color:#fff;border-radius:16px;padding:20px 24px;margin-bottom:18px}
-.fcab h2{margin:8px 0 2px;font:700 23px Bitter,Georgia,serif}.fcab p{margin:0;opacity:.85}
-.av{height:8px;background:#ffffff33;border-radius:9px;margin-top:14px;overflow:hidden}.av i{display:block;height:100%;background:#4ade80}
-.fl{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px;align-items:start}
-.lat{position:sticky;top:12px;background:#fff;border:1px solid var(--b);border-radius:16px;padding:8px;display:flex;flex-direction:column}
-.lat button{text-align:left;border:0;box-shadow:none;margin:2px 0}
-.lat button.hecho:after{content:"✓";float:right;color:#16a34a}.lat button.on:after{color:#fff}
-.item{border:1px solid var(--b);border-radius:14px;padding:14px 16px;margin-bottom:14px;background:#fbfcff}.item>label:first-child{margin-top:0;font-size:15px;color:var(--a)}
-.item input,.item textarea{margin-top:8px}
-button[data-do=op]{min-width:52px;border-radius:99px}
-button.f{border-radius:99px}
-.pie{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--b);padding-top:16px;margin-top:20px}
-@media(max-width:760px){.fl{grid-template-columns:1fr}.lat{position:static;flex-direction:row;overflow-x:auto}.lat button{white-space:nowrap}}
-/* acabado general */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
-@media screen{
-body{font-family:'Plus Jakarta Sans',"Segoe UI",sans-serif;font-size:15px;background:radial-gradient(1100px 420px at 50% -80px,#dbe7ff,transparent),#f5f7fb;min-height:100vh}
-header{position:sticky;top:0;z-index:5;background:#ffffffee;color:#17284f;border-bottom:1px solid #e2e8f0;box-shadow:0 2px 14px #0f172a0d;backdrop-filter:blur(8px)}
-header strong,h3,.cab h2,.fcab h2,.res b{font-family:'Plus Jakarta Sans',"Segoe UI",sans-serif;font-weight:800;letter-spacing:-.015em}
-header .marca img{box-shadow:0 0 0 1px #e2e8f0}header .marca small{color:#64748b}
-.lat{top:92px}
-button{padding:10px 17px}button:not(.s):not(.del):not(.f){background-image:linear-gradient(#ffffff1f,#ffffff00)}
-input,select,textarea{padding:12px 14px}
-.c{border:1px solid #e6ebf4;box-shadow:0 14px 40px -22px #1e3a8a40}
-.tabs{box-shadow:0 10px 30px -22px #1e3a8a66}
-.res div{border-top-width:1px;border-left:5px solid var(--r);box-shadow:0 14px 34px -24px #1e3a8a66}.res .ok{border-left-color:#16a34a}.res .pe{border-left-color:#f59e0b}
-.portada{margin-top:6vh;border:0;box-shadow:0 40px 80px -30px #1e3a8a73}
-.portada>div{padding:44px 38px}.portada .entrar{background:linear-gradient(155deg,#17306a,#2f5fd0);display:flex;flex-direction:column;justify-content:center}
-.portada .entrar h3{font-size:24px}.portada .entrar input{background:#fff;color:#17284f}
-.portada button{padding:13px;font-size:16px}
-}
+:root{--a:#0f1e46;--r:#4f46e5;--r2:#7c3aed;--f:#f4f5fb;--b:#e6e8f2;--g:#667085}
+body{font-family:'Plus Jakarta Sans',"Segoe UI",system-ui,sans-serif;background:var(--f);color:#1d2433}
+h2,h3,header strong,.cab h2{font-family:'Plus Jakarta Sans',"Segoe UI",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+header{background:#fff;color:var(--a);border-bottom:1px solid var(--b);padding:12px 24px;position:sticky;top:0;z-index:5}
+.marca img{box-shadow:0 0 0 1px var(--b)}.marca small{color:var(--g)}#u{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--g)}
+main{max-width:1240px;padding:24px 20px 56px}
+button{font-weight:700;font-size:14px;border-radius:12px;background:var(--r);border-color:var(--r);transition:.15s}
+button:hover{filter:brightness(1.07)}
+button.s{background:#fff;color:#344054;border-color:#d7dbe8}button.s:hover{border-color:var(--r);color:var(--r)}
+button.del{color:#b42318;border-color:#fecdca}button.del:hover{background:#fef3f2;color:#b42318;border-color:#f97066}
+input,select,textarea{border:1.5px solid #dde1ee;border-radius:12px;background:#fafbff;padding:12px 14px}
+input:focus,select:focus,textarea:focus{border-color:var(--r);background:#fff;box-shadow:0 0 0 4px #4f46e51f;outline:0}
+label{display:block;font-size:13px;font-weight:700;color:#475467;margin:14px 0 6px}
+.op{font-weight:500;font-size:12px;color:#98a2b3}
+.app{display:grid;grid-template-columns:262px minmax(0,1fr);gap:24px;align-items:start}
+.menu{background:linear-gradient(165deg,#0f1e46,#2a1c6b);color:#fff;border-radius:22px;padding:18px 14px;position:sticky;top:92px;max-height:calc(100vh - 112px);overflow:auto;box-shadow:0 18px 40px #1e1b6433}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;margin:3px 0;text-align:left;background:transparent;border-color:transparent;color:#c7ccf5;box-shadow:none}
+.menu button:hover{background:#ffffff14;color:#fff;transform:none}.menu button.on{background:#fff;border-color:#fff;color:var(--a)}
+.menu i{font-style:normal;flex:none;width:26px;height:26px;border-radius:8px;background:#ffffff1c;display:grid;place-items:center;font-size:12px}
+.menu button.on i{background:var(--r);color:#fff}.menu button.ya i{background:#12b76a;color:#fff}
+.menu .yo{text-align:center;padding:6px 6px 14px;border-bottom:1px solid #ffffff22;margin-bottom:12px}
+.menu .yo strong{display:block;font-size:14px;line-height:1.3}.menu .yo small{color:#aab2ee}
+.av{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--r),var(--r2));color:#fff;font-weight:800;font-size:13px}
+.menu .yo .av{width:58px;height:58px;font-size:19px;margin-bottom:8px;box-shadow:0 0 0 4px #ffffff26}
+.barra{height:8px;border-radius:99px;background:#ffffff26;overflow:hidden;margin:10px 0 4px}.barra span{display:block;height:100%;background:linear-gradient(90deg,#34d399,#a7f3d0)}
+.hero{background:linear-gradient(120deg,#4338ca,#7c3aed 60%,#9333ea);color:#fff;border-radius:22px;padding:28px 30px;margin-bottom:18px;box-shadow:0 18px 40px #5b21b633}
+.hero h2{margin:0;font-size:28px}.hero p{margin:6px 0 0;opacity:.88}.hero .barra{max-width:420px;margin-top:18px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.res div{background:#fff;border:1px solid var(--b);border-radius:18px;padding:16px 18px;color:var(--g);font-size:13px;font-weight:700;box-shadow:0 8px 22px #10182808}
+.res b{display:block;font-size:34px;font-weight:800;line-height:1.1;color:var(--r)}.res .ok b{color:#079455}.res .pe b{color:#dc6803}
+.c{background:#fff;border:1px solid var(--b);border-radius:20px;padding:26px;margin-bottom:18px;box-shadow:0 8px 26px #10182809;scroll-margin-top:90px}
+h3{font-size:18px;color:var(--a);margin:0 0 8px;display:block}.ayuda{color:var(--g);font-size:14px;margin:0 0 10px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 18px}.todo{grid-column:1/-1}
+details{margin-top:16px;border:1px dashed #c7cbe0;border-radius:14px;padding:14px 18px;background:#fafbff}summary{cursor:pointer;color:var(--r)}
+.t{overflow-x:auto;border:1px solid var(--b);border-radius:16px;margin-top:12px}
+th{background:#f8f9fe;color:#667085;font-size:11px;text-transform:uppercase;letter-spacing:.07em}td,th{padding:14px;border-bottom:1px solid var(--b)}tr:last-child td{border-bottom:0}tr:hover td{background:#fafbff}
+td button{padding:7px 12px;font-size:13px}.quien{display:flex;align-items:center;gap:12px;font-weight:700;min-width:220px}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.ok{background:#dcfae6;color:#067647}.pill.pe{background:#fef0c7;color:#93370d}.pill.no{background:#fee4e2;color:#b42318}
+.titulo{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.titulo small{color:var(--r);font-weight:800;letter-spacing:.1em;font-size:12px}.titulo h2{margin:2px 0 0;font-size:26px;color:var(--a)}
+.q{background:#fff;border:1px solid var(--b);border-radius:18px;padding:20px 22px;margin-bottom:14px;box-shadow:0 6px 18px #10182808}
+.q>label:first-child{margin-top:0;font-size:15px;color:var(--a)}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.qh b{font-size:15px;color:var(--a)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.seg button{margin:0;min-width:58px;box-shadow:none}
+button.on{background:var(--r);border-color:var(--r);color:#fff;box-shadow:0 6px 16px #4f46e54d}button.on:hover{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+button.f{margin:0;border:1px solid #e0e3f7;background:#f5f6ff;color:#3538a8;font-weight:500;font-size:13px;border-radius:99px;padding:7px 13px;box-shadow:none;text-align:left}
+button.f:hover{background:#e9eaff}
+.sug button.f{border-radius:12px;width:100%}
+.pie{position:sticky;bottom:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#ffffffee;backdrop-filter:blur(8px);border:1px solid var(--b);border-radius:18px;padding:12px 16px;box-shadow:0 14px 34px #10182822}
+.portada{border-radius:24px;box-shadow:0 30px 70px #1e1b6430}.portada .entrar{background:linear-gradient(150deg,#1e1b64,#5b21b6)}.portada label{color:#dde0ff}.portada h3{color:#fff}
+@media(max-width:860px){header{position:static}.app{grid-template-columns:minmax(0,1fr)}.menu{position:static;max-height:none}.menu nav{display:flex;overflow-x:auto;gap:4px}.menu nav button{width:auto;white-space:nowrap}.menu .yo .av{display:none}}
+@media(max-width:560px){.c,.q{padding:16px}.hero{padding:20px}.hero h2{font-size:22px}.res{gap:8px}.res div{padding:10px;font-size:11px}.res b{font-size:24px}}
 </style>
 </head>
 <body>
@@ -137,8 +121,6 @@ const MAS={Inicial:{fo:["Explora y manipula materiales con interés","Sigue indi
  ne:["Necesita mejorar su ortografía y puntuación","Requiere fortalecer la producción de textos","Se distrae con facilidad","Necesita practicar las operaciones básicas","Muestra inseguridad ante tareas nuevas"],
  re:["Participa activamente en los juegos","Apoya a quienes tienen dificultades","Está aprendiendo a respetar turnos y opiniones"],ap:["Instrucciones por pasos","Trabajo en parejas con un compañero tutor","Más tiempo para culminar sus actividades","Participación oral progresiva"]}};
 for(const n in MAS)for(const k in MAS[n])NIV[n][k].push(...MAS[n][k]);
-const FA={"Matemática": [["Resuelve problemas con estrategias propias", "Calcula con seguridad", "Explica sus procedimientos"], ["Necesita reforzar las operaciones básicas", "Le cuesta comprender el enunciado de los problemas"], ["Material concreto y representaciones gráficas", "Resolver problemas por pasos"], ["Practicar resolución de problemas de su contexto"]], "Comunicación": [["Expresa sus ideas con claridad", "Lee con interés", "Produce textos con creatividad"], ["Necesita fortalecer la comprensión lectora", "Requiere mejorar ortografía y coherencia"], ["Lectura guiada con preguntas", "Planificar y revisar sus textos"], ["Mantener un plan de lectura diaria"]], "Educación Física": [["Muestra buena coordinación motriz", "Participa con entusiasmo en los juegos", "Respeta las reglas y coopera con su equipo"], ["Necesita fortalecer su coordinación y equilibrio", "Se cansa con facilidad en actividades físicas", "Evita participar en juegos grupales"], ["Actividades graduadas según su ritmo", "Roles que favorezcan su participación"], ["Promover actividad física y hábitos saludables"]], "Inglés": [["Participa en diálogos sencillos", "Reconoce vocabulario con facilidad"], ["Muestra inseguridad al hablar en inglés", "Necesita ampliar su vocabulario"], ["Apoyos visuales y audios", "Práctica oral en parejas"], ["Practicar vocabulario y escucha con frecuencia"]], "Arte": [["Crea con originalidad", "Explora diversos materiales y lenguajes artísticos"], ["Necesita confianza para mostrar sus creaciones", "Requiere apoyo para concluir sus proyectos"], ["Modelar técnicas paso a paso", "Ofrecer opciones de materiales"], ["Dar continuidad a sus talentos artísticos"]], "Ciencia y Tecnología": [["Muestra curiosidad y formula preguntas", "Registra lo que observa"], ["Necesita apoyo para plantear hipótesis", "Requiere mejorar la explicación de sus conclusiones"], ["Experiencias guiadas", "Fichas de registro sencillas"], ["Fomentar la indagación a partir de su entorno"]], "Personal Social": [["Participa en los acuerdos de convivencia", "Valora su identidad y su comunidad"], ["Necesita apoyo para expresar sus emociones", "Le cuesta respetar acuerdos"], ["Diálogo y ejemplos cercanos", "Trabajo cooperativo"], ["Reforzar la convivencia y la autonomía"]], "Psicomotriz": [["Coordina sus movimientos con seguridad", "Explora el espacio con confianza"], ["Necesita fortalecer su motricidad fina", "Requiere apoyo en equilibrio y coordinación"], ["Juegos motores graduados", "Actividades de manipulación"], ["Continuar con juegos que fortalezcan su motricidad"]], "Ciencias Sociales": [["Analiza hechos históricos con interés", "Ubica lugares y procesos"], ["Necesita apoyo para interpretar fuentes", "Le cuesta ordenar hechos en el tiempo"], ["Líneas de tiempo y mapas", "Lectura guiada de fuentes"], ["Fortalecer el análisis de fuentes"]], "Desarrollo Personal, Ciudadanía y Cívica": [["Argumenta con respeto", "Asume compromisos con su grupo"], ["Necesita apoyo para regular sus emociones", "Participa poco en los debates"], ["Casos y diálogo guiado", "Tutoría"], ["Continuar el acompañamiento socioemocional"]], "Educación para el Trabajo": [["Propone ideas de emprendimiento", "Cumple sus tareas en el equipo"], ["Necesita organizar mejor sus proyectos", "Requiere apoyo en herramientas digitales"], ["Cronogramas y roles claros", "Demostraciones prácticas"], ["Dar continuidad a su proyecto de emprendimiento"]], "Educación Religiosa": [["Muestra solidaridad y respeto", "Reflexiona sobre sus acciones"], ["Necesita apoyo para expresar sus reflexiones", "Participa poco en actividades grupales"], ["Ejemplos de la vida diaria", "Diálogo en grupos pequeños"], ["Seguir fortaleciendo valores de convivencia"]], "Arte y Cultura": [["Crea con originalidad", "Explora diversos materiales y lenguajes artísticos"], ["Necesita confianza para mostrar sus creaciones", "Requiere apoyo para concluir sus proyectos"], ["Modelar técnicas paso a paso", "Ofrecer opciones de materiales"], ["Dar continuidad a sus talentos artísticos"]]};
-const mia=(n=x.nivel)=>{const a=n==="Secundaria"&&cfg.miArea?.[n];return a&&areas(n).some(([q])=>q===a)?a:""};
 let cfg={colegio:"",logo:"",areas:{}};
 const areas=n=>{const m=cfg.areas[n]||[];return[...NIV[n].a.map((a,i)=>[a,i]).filter(([a])=>a&&!m.some(y=>y.toLowerCase()===a.toLowerCase())),...m.map(a=>[a,"_"+a])]};
 async function guardarCfg(){if(demo)return;try{await F.setDoc(F.doc(db,"config",uid),cfg)}catch(e){aviso(e)}}
@@ -208,46 +190,57 @@ async function cargar(){
  if(nivelAsig){ocultas=lista.filter(f=>f.nivel!==nivelAsig).map(f=>f.id);lista=lista.filter(f=>f.nivel===nivelAsig)}
  inicio()}
 
-let vista="";
-function inicio(){x=null;const vs=vista||(lista.length?"alumnos":"agregar");
+function inicio(){x=null;
  const ver=lista.filter(f=>!filtro||`${f.nivel} ${f.grado} ${f.sec}`===filtro);
  const grupos=[...new Set(lista.map(f=>`${f.nivel} ${f.grado} ${f.sec}`))].sort();
- app.innerHTML=`${admin?`<p><button data-do="panel">Panel de docentes</button></p>`:""}<div class="cab"><div><h2>${admin?"Panel del administrador":"Panel del docente"}</h2><p>${esc(cfg.docente||cfg.colegio||"Completa los datos de tu colegio para empezar")}${nivelAsig?" · Nivel "+nivelAsig:""}</p></div></div>
+ const hechas=lista.filter(f=>f.ok).length,pct=lista.length?Math.round(hechas*100/lista.length):0;
+ app.innerHTML=marco(`<div class="yo"><span class="av">${ini(cfg.docente||"Docente")}</span><strong>${esc(cfg.docente||"Docente")}</strong><small>${admin?"Administrador":nivelAsig||"Docente"}</small></div>`,item("ir","s0","⌂","Resumen","on")+item("ir","s1","1","Mi colegio")+item("ir","s2","2","Importar")+item("ir","s3","3","Estudiantes")+(admin?item("panel","","★","Panel de docentes"):""),`<div class="hero" id="s0"><h2>${admin?"Panel del administrador":"Panel del docente"}</h2><p>${esc(cfg.docente||cfg.colegio||"Completa los datos de tu colegio para empezar")}${nivelAsig?" · Nivel "+nivelAsig:""}</p><div class="barra"><span style="width:${pct}%"></span></div><p>${pct}% de fichas completas</p></div>
  <div class="res"><div><b>${lista.length}</b>Estudiantes</div><div class="ok"><b>${lista.filter(f=>f.ok).length}</b>Fichas completas</div><div class="pe"><b>${lista.filter(f=>!f.ok).length}</b>Pendientes</div></div>
- ${nivelAsig==="Secundaria"||(!nivelAsig&&lista.some(f=>f.nivel==="Secundaria"))?`<div class="c"><h3>Área que enseño (secundaria)</h3><p class="ayuda">Elige antes de llenar. Con un área, las fichas de secundaria muestran solo esa área.</p><select id="miarea" aria-label="Área que enseño"><option value="">Todas las áreas</option>${areas("Secundaria").map(([a])=>`<option ${a===mia("Secundaria")?"selected":""}>${esc(a)}</option>`).join("")}</select></div>`:""}
- <nav class="tabs">${[["alumnos","Mis estudiantes"],["agregar","Agregar estudiantes"],["colegio","Mi colegio"]].map(([k,t])=>`<button class="${vs===k?"on":"s"}" data-do="vista" data-v="${k}">${t}</button>`).join("")}</nav>
- <div class="c ${vs==="colegio"?"":"oc"}"><h3>Mi colegio</h3><div class="g2"><div><label>Nombre del colegio</label><input id="col" value="${esc(cfg.colegio)}"></div><div><label>Nombre del docente</label><input id="doc" autocomplete="name" maxlength="80" placeholder="Nombres y apellidos" value="${esc(cfg.docente)}"></div><div><label>Insignia (imagen)</label><input type="file" id="ins" accept="image/*">${cfg.logo?`<p><img src="${esc(cfg.logo)}" alt="Insignia" height="70"></p>`:""}<p><label><input type="checkbox" id="sub" style="width:auto" ${cfg.sub?"checked":""}> Incluir firma del subdirector(a)</label></p></div></div></div>
- <div class="c ${vs==="agregar"?"":"oc"}"><h3>Importar estudiantes</h3>
- <p>Excel con columnas: DNI, APELLIDOS Y NOMBRES, GRADO, SECCIÓN (opcional: EDAD, HERMANOS). El grado puede ser PRIMERO, 1 o 1.°.</p><button class="s" data-do="plantilla">Descargar plantilla</button>
+ <div class="c" id="s1"><h3>Mi colegio</h3><div class="g2"><div><label>Nombre del colegio</label><input id="col" value="${esc(cfg.colegio)}"></div><div><label>Nombre del docente</label><input id="doc" autocomplete="name" maxlength="80" placeholder="Nombres y apellidos" value="${esc(cfg.docente)}"></div><div><label>Insignia (imagen)</label><input type="file" id="ins" accept="image/*">${cfg.logo?`<p><img src="${esc(cfg.logo)}" alt="Insignia" height="70"></p>`:""}<p><label><input type="checkbox" id="sub" style="width:auto" ${cfg.sub?"checked":""}> Incluir firma del subdirector(a)</label></p></div></div></div>
+ <div class="c" id="s2"><h3>Importar estudiantes</h3>
+ <p>Excel con columnas: DNI, APELLIDOS Y NOMBRES, GRADO, SECCIÓN (opcional: EDAD, HERMANOS). El grado puede ser PRIMERO, 1 o 1.°. También carga, si vienen: AREA, NIVEL DE LOGRO, ASISTENCIA, PUNTUALIDAD, JUSTIFICA, NOTA CONDUCTA y OBSERVACION.</p><button class="s" data-do="plantilla">Descargar plantilla</button>
  <label>Nivel</label><select id="niv">${nivelAsig?"":`<option value="">Elige el nivel</option>`}${(nivelAsig?[nivelAsig]:Object.keys(NIV)).map(n=>`<option>${n}</option>`).join("")}</select>
  <label>Archivo Excel</label><input type="file" id="xl" accept=".xlsx,.xls">
  <details><summary><b>Agregar un estudiante a mano</b> (usa el nivel elegido arriba)</summary>
  <label>DNI</label><input id="m_dni" inputmode="numeric"><label>Apellidos y nombres</label><input id="m_nom">
  <label>Grado</label><select id="m_gra"><option value="">Elige primero el nivel</option></select>
- <label>Sección</label><input id="m_sec"><label>Edad</label><input id="m_eda" inputmode="numeric"><label>Número de hermanos y lugar que ocupa</label><input id="m_her">
+ <label>Sección</label><input id="m_sec"><label>Edad</label><input id="m_eda" inputmode="numeric"><label>Número de hermanos y lugar que ocupa <span class="op">(opcional)</span></label><input id="m_her">
  <p><button data-do="agregar">Agregar estudiante</button></p></details></div>
- <div class="c ${vs==="alumnos"?"":"oc"}"><h3>Mis estudiantes</h3><label>Grado y sección</label><select id="fil"><option value="">Todos</option>${grupos.map(g=>`<option ${g===filtro?"selected":""}>${esc(g)}</option>`).join("")}</select>
+ <div class="c" id="s3"><h3>Mis estudiantes</h3><label>Grado y sección</label><select id="fil"><option value="">Todos</option>${grupos.map(g=>`<option ${g===filtro?"selected":""}>${esc(g)}</option>`).join("")}</select>
  <p>${ver.filter(f=>f.ok).length} de ${ver.length} fichas completas</p>
  <button data-do="todos">Anexo 3 de todos en PDF</button><button class="s" data-do="word">Anexo 3 de todos en Word</button>
- <div class="t"><table><tr><th>Estudiante</th><th>Grado</th><th>Estado</th><th></th></tr>${ver.map(f=>`<tr><td>${esc(f.nom)}</td><td>${esc(f.grado+" "+f.sec)}</td><td><span class="pill ${f.ok?"ok":"pe"}">${f.ok?"Completa":"Pendiente"}</span></td><td><button data-do="abrir" data-v="${esc(f.id)}">Llenar</button><button class="s" data-do="uno" data-v="${esc(f.id)}">PDF</button><button class="s" data-do="word1" data-v="${esc(f.id)}">Word</button><button class="s del" data-do="eliminar" data-v="${esc(f.id)}">Eliminar</button></td></tr>`).join("")}</table></div></div>`;
+ <div class="t"><table><tr><th>Estudiante</th><th>Grado</th><th>Estado</th><th></th></tr>${ver.map(f=>`<tr><td><div class="quien"><span class="av">${ini(f.nom)}</span>${esc(f.nom)}</div></td><td>${esc(f.grado+" "+f.sec)}</td><td><span class="pill ${f.ok?"ok":"pe"}">${f.ok?"Completa":"Pendiente"}</span></td><td><button data-do="abrir" data-v="${esc(f.id)}">Llenar</button><button class="s" data-do="uno" data-v="${esc(f.id)}">PDF</button><button class="s" data-do="word1" data-v="${esc(f.id)}">Word</button><button class="s del" data-do="eliminar" data-v="${esc(f.id)}">Eliminar</button></td></tr>`).join("")}</table></div></div>`);
  $("#sub").onchange=e=>{cfg.sub=e.target.checked;guardarCfg()};
  $("#doc").onchange=e=>{cfg.docente=e.target.value=e.target.value.trim().replace(/\s+/g," ");guardarCfg()};
  $("#col").onchange=e=>{cfg.colegio=e.target.value;guardarCfg()};
  $("#ins").onchange=async e=>{try{const m=await createImageBitmap(e.target.files[0]),z=Math.min(1,220/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*z;c.height=m.height*z;c.getContext("2d").drawImage(m,0,0,c.width,c.height);cfg.logo=c.toDataURL("image/png");await guardarCfg();inicio()}catch(err){alert("No se pudo leer la imagen. Usa un archivo PNG o JPG.")}};
- if($("#miarea"))$("#miarea").onchange=e=>{cfg.miArea={...cfg.miArea,Secundaria:e.target.value};guardarCfg()};
  $("#xl").onchange=importar;$("#niv").onchange=()=>{const n=$("#niv").value;$("#m_gra").innerHTML=n?NIV[n].g.map(g=>`<option>${g}</option>`).join(""):'<option value="">Elige primero el nivel</option>'};$("#fil").onchange=e=>{filtro=e.target.value;inicio()};if(nivelAsig)$("#niv").onchange()}
 
+const ini=n=>esc(String(n||"?").trim().split(/\s+/).slice(0,2).map(p=>p[0]).join("").toUpperCase());
+const marco=(cab,items,cuerpo)=>`<div class="app"><aside class="menu">${cab}<nav>${items}</nav></aside><section>${cuerpo}</section></div>`;
+const item=(d,v,i,t,c="")=>`<button class="${c}" data-do="${d}" data-v="${v}"><i>${i}</i>${t}</button>`;
 const limpio=t=>String(t??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().trim();
 const COLS=["DNI","APELLIDOS Y NOMBRES","GRADO","SECCIÓN","EDAD","HERMANOS"];
 function gradoDe(niv,t){t=limpio(t);let n=t.match(/\d+/)?.[0];
  if(!n&&niv!=="Inicial"){const i=["PRIM","SEGU","TERC","CUAR","QUIN","SEXT"].findIndex(o=>t.startsWith(o));if(i>=0)n=String(i+1)}
  return NIV[niv].g.find(g=>n&&parseInt(g)===+n)}
+function datosDe(niv,o,dudas){const r={},area=limpio(o.AREA),logro=limpio(o["NIVEL DE LOGRO"]);
+ if(area){const a=areas(niv).find(([q])=>limpio(q)===area);
+  if(!a)dudas.add(`El área "${o.AREA}" no existe en ${niv}`);
+  else{if(NIV[niv].e.includes(logro)){r["n"+a[1]]=logro;r["d"+a[1]]=LOG[logro]}else if(logro)dudas.add(`Nivel de logro "${o["NIVEL DE LOGRO"]}" no válido`);
+   if(o.OBSERVACION)r["d"+a[1]]=[r["d"+a[1]],o.OBSERVACION].filter(Boolean).join(" ")}}
+ for(const[c,k]of[["ASISTENCIA","as"],["PUNTUALIDAD","pu"],["JUSTIFICA","ju"]]){const v=FR.find(f=>limpio(f)===limpio(o[c]));if(v)r[k]=v;else if(o[c])dudas.add(`${c}: "${o[c]}" no es Siempre, Ocasionalmente ni Casi nunca`)}
+ const t=o["NOTA CONDUCTA"];if(t){const n=Number(t.replace(",","."));if(n>=0&&n<=20)r.nota=String(Math.round(n));else dudas.add(`Nota de conducta "${t}" fuera de 0 a 20`)}
+ return r}
+
 // Devuelve "nuevo", "existe" o "error". Una ficha sin llenar se puede volver a registrar para corregirla.
-async function registrar(niv,dni,nom,grado,sec,edad,her){
+async function registrar(niv,dni,nom,grado,sec,edad,her,datos={}){
  const id=uid+"_"+dni.replace(/\W/g,""),i=lista.findIndex(f=>f.id===id);
  if(ocultas.includes(id))return"otro";
- if(i>=0&&(lista[i].ok||Object.values(lista[i].r).some(v=>v&&v.length)))return"existe";
- const f={id,docente:uid,nivel:niv,dni,nom,grado,sec,edad,her,r:{},ok:false};
+ if(i>=0&&(lista[i].ok||Object.values(lista[i].r).some(v=>v&&v.length))){const g=lista[i];
+  const nuevos=g.nivel===niv?Object.entries(datos).filter(([k])=>!g.r[k]?.length):[];if(!nuevos.length)return"existe";
+  const h={...g,r:{...g.r,...Object.fromEntries(nuevos)}};if(!await guardar(h))return"error";lista[i]=h;return"completado"}
+ const f={id,docente:uid,nivel:niv,dni,nom,grado,sec,edad,her,r:{...datos},ok:false};
  if(!await guardar(f))return"error";
  if(i>=0)lista[i]=f;else lista.push(f);return"nuevo"}
 
@@ -256,16 +249,16 @@ async function importar(e){try{
  if(!niv){e.target.value="";return alert("Primero elige el nivel.")}
  const wb=XLSX.read(await e.target.files[0].arrayBuffer());
  const filas=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});
- let n=0,ya=0;const mal=[];
+ let n=0,ya=0,com=0;const mal=[],dudas=new Set();
  for(const[i,r]of filas.entries()){
-  const o={};for(const k in r)o[limpio(k)]=String(r[k]).trim();
+  const o={};for(const k in r)o[limpio(k.replace(/\(.*?\)/g,""))]=String(r[k]).trim();
   if(Object.values(o).every(v=>!v))continue;
   const nom=o["APELLIDOS Y NOMBRES"],grado=gradoDe(niv,o.GRADO);
   if(!nom||!o.DNI){mal.push(`Fila ${i+2}: falta DNI o APELLIDOS Y NOMBRES`);continue}
   if(!grado){mal.push(`Fila ${i+2}: el grado "${o.GRADO||""}" no corresponde a ${niv}`);continue}
-  const res=await registrar(niv,o.DNI,nom,grado,o.SECCION||"",o.EDAD||"",o.HERMANOS||"");
-  if(res==="error")break;if(res==="nuevo")n++;else if(res==="otro")mal.push(`Fila ${i+2}: ese DNI tiene una ficha de otro nivel`);else ya++}
- alert(`${n} estudiantes importados`+(ya?`\n${ya} ya tenían ficha con datos y no se cambiaron`:"")+(mal.length?"\n\n"+mal.slice(0,8).join("\n"):""));inicio()}
+  const res=await registrar(niv,o.DNI,nom,grado,o.SECCION||"",o.EDAD||"",o.HERMANOS||"",datosDe(niv,o,dudas));
+  if(res==="error")break;if(res==="nuevo")n++;else if(res==="otro")mal.push(`Fila ${i+2}: ese DNI tiene una ficha de otro nivel`);else if(res==="completado")com++;else ya++}
+ alert(`${n} estudiantes importados`+(com?`\n${com} fichas existentes completadas`:"")+(ya?`\n${ya} ya tenían ficha con datos y no se cambiaron`:"")+(dudas.size?"\n\n"+[...dudas].slice(0,6).join("\n"):"")+(mal.length?"\n\n"+mal.slice(0,8).join("\n"):""));inicio()}
  catch(err){alert("No se pudo leer el archivo.\n"+err.message)}}
 
 async function agregar(){
@@ -277,7 +270,7 @@ async function agregar(){
  if(res==="nuevo"){alert("Estudiante agregado.");filtro="";inicio();$("#niv").value=niv;$("#niv").onchange()}}
 
 function plantilla(){const wb=XLSX.utils.book_new();
- XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([COLS]),"Estudiantes");XLSX.writeFile(wb,"plantilla_estudiantes.xlsx")}
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([COLS.map(c=>c==="HERMANOS"?"HERMANOS (opcional)":c)]),"Estudiantes");XLSX.writeFile(wb,"plantilla_estudiantes.xlsx")}
 
 async function iniciarDemo(){demo=true;uid="demo";admin=false;filtro="";lista=[];cfg={colegio:"I.E. de demostración",logo:"",areas:{}};
  await registrar("Inicial","00000001","ESTUDIANTE DE EJEMPLO UNO","5 años","A","5","");
@@ -285,7 +278,7 @@ async function iniciarDemo(){demo=true;uid="demo";admin=false;filtro="";lista=[]
  await registrar("Secundaria","00000003","ESTUDIANTE DE EJEMPLO TRES","1.°","A","12","");
  $("#u").innerHTML='Modo de prueba: no se guarda nada <button class="s" data-do="salir">Salir</button>';inicio()}
 
-const txt=(k,t,frases=[])=>`<label>${t}</label>${frases.map(f=>`<button class="s f" data-do="frase" data-k="${k}" data-v="${esc(f)}">+ ${esc(f)}</button>`).join("")}<textarea data-k="${k}">${esc(x.r[k])}</textarea>`;
+const txt=(k,t,frases=[])=>`<div class="q"><label>${t}</label><div class="chips">${frases.map(f=>`<button class="s f" data-do="frase" data-k="${k}" data-v="${esc(f)}">+ ${esc(f)}</button>`).join("")}</div><textarea data-k="${k}" placeholder="Escribe aquí…">${esc(x.r[k])}</textarea></div>`;
 const ops=(k,l,multi)=>l.map(o=>`<button class="${(multi?(x.r[k]||[]).includes(o):x.r[k]===o)?"on":"s"}" data-do="op" data-k="${k}" data-v="${esc(o)}" data-m="${multi||""}">${esc(o)}</button>`).join("");
 const campo=(k,t)=>`<label>${t}</label><input data-d="${k}" value="${esc(x[k])}">`;
 
@@ -295,10 +288,10 @@ async function eliminar(id){const f=lista.find(f=>f.id===id);
 
 async function panel(){try{x=null;
  const l=(await F.getDocs(F.collection(db,"docentes"))).docs.map(d=>({id:d.id,...d.data()}));
- app.innerHTML=`<button class="s" data-do="volver">Volver a mis fichas</button><div class="cab"><div><h2>Panel de docentes</h2><p>Crea cuentas y asigna el nivel de acceso</p></div></div>
+ app.innerHTML=marco(`<div class="yo"><span class="av">AD</span><strong>Administración</strong><small>Gestión de cuentas</small></div>`,item("volver","","←","Mis fichas")+item("ir","p1","+","Nuevo docente")+item("ir","p2","★","Docentes","on"),`<div class="hero"><h2>Panel de docentes</h2><p>Crea cuentas y asigna el nivel de acceso</p></div>
  <div class="res"><div><b>${l.length}</b>Docentes</div><div class="ok"><b>${l.filter(d=>d.activo).length}</b>Activos</div><div class="pe"><b>${l.filter(d=>!d.activo).length}</b>Suspendidos</div></div>
- <div class="c"><h3>Nuevo docente</h3><div class="g2"><div><label>Nombre</label><input id="dn"></div><div><label>Correo</label><input id="dc" type="email"></div><div><label>Clave inicial (mínimo 6 caracteres)</label><input id="dp"></div><div><label>Nivel de acceso</label><select id="dnv"><option value="">Elige el nivel</option>${Object.keys(NIV).map(n=>`<option>${n}</option>`).join("")}</select></div></div><p><button data-do="crear">Crear cuenta</button></p></div>
- <div class="c"><h3>Docentes (${l.length})</h3><div class="t"><table><tr><th>Docente</th><th>Estado</th><th>Nivel</th><th>Acciones</th></tr>${l.map(d=>`<tr><td><b>${esc(d.nombre)}</b><br><span class="ayuda">${esc(d.correo)}</span></td><td><span class="pill ${d.activo?"ok":"no"}">${d.activo?"Activo":"Suspendido"}</span></td><td><select class="dniv" data-id="${esc(d.id)}" aria-label="Nivel de acceso"><option value="">Los 3 niveles</option>${Object.keys(NIV).map(n=>`<option ${d.nivel===n?"selected":""}>${n}</option>`).join("")}</select></td><td><button class="s" data-do="estado" data-v="${esc(d.id)}" data-k="${d.activo?"":"1"}">${d.activo?"Suspender":"Activar"}</button><button class="s" data-do="reset" data-v="${esc(d.correo)}">Enviar cambio de clave</button></td></tr>`).join("")}</table></div></div>`;
+ <div class="c" id="p1"><h3>Nuevo docente</h3><div class="g2"><div><label>Nombre</label><input id="dn"></div><div><label>Correo</label><input id="dc" type="email"></div><div><label>Clave inicial (mínimo 6 caracteres)</label><input id="dp"></div><div><label>Nivel de acceso</label><select id="dnv"><option value="">Elige el nivel</option>${Object.keys(NIV).map(n=>`<option>${n}</option>`).join("")}</select></div></div><p><button data-do="crear">Crear cuenta</button></p></div>
+ <div class="c" id="p2"><h3>Docentes (${l.length})</h3><div class="t"><table><tr><th>Docente</th><th>Estado</th><th>Nivel</th><th>Acciones</th></tr>${l.map(d=>`<tr><td><div class="quien"><span class="av">${ini(d.nombre)}</span><div>${esc(d.nombre)}<br><span class="ayuda">${esc(d.correo)}</span></div></div></td><td><span class="pill ${d.activo?"ok":"no"}">${d.activo?"Activo":"Suspendido"}</span></td><td><select class="dniv" data-id="${esc(d.id)}" aria-label="Nivel de acceso"><option value="">Los 3 niveles</option>${Object.keys(NIV).map(n=>`<option ${d.nivel===n?"selected":""}>${n}</option>`).join("")}</select></td><td><button class="s" data-do="estado" data-v="${esc(d.id)}" data-k="${d.activo?"":"1"}">${d.activo?"Suspender":"Activar"}</button><button class="s" data-do="reset" data-v="${esc(d.correo)}">Enviar cambio de clave</button></td></tr>`).join("")}</table></div></div>`);
  app.querySelectorAll(".dniv").forEach(q=>q.onchange=async()=>{try{await F.setDoc(F.doc(db,"docentes",q.dataset.id),{nivel:q.value},{merge:true});alert("Nivel guardado. Se aplica cuando el docente vuelva a ingresar.")}catch(e){aviso(e);panel()}})}catch(e){aviso(e)}}
 async function crear(){
  const nombre=$("#dn").value.trim(),correo=$("#dc").value.trim(),clave=$("#dp").value,nivel=$("#dnv").value;
@@ -310,20 +303,25 @@ async function crear(){
   await B.signOut(au);alert("Cuenta creada. Entrega el correo y la clave al docente.");panel()}
  catch(e){alert(e.code==="auth/email-already-in-use"?"Ese correo ya tiene una cuenta.":"No se pudo crear: "+e.message)}}
 
+const TIT=["Datos generales","Estudiante y familia","Características del estudiante","Aprendizaje por áreas","Asistencia y puntualidad","Conducta","Barreras y apoyos","Recomendaciones"];
+function hecho(i){const r=x.r,hay=k=>r[k]&&r[k].length;
+ return[x.nom&&x.grado,FAM.every(([k])=>hay(k)),["fort","deb","rel"].some(hay),areas(x.nivel).some(([,j])=>hay("n"+j)||hay("d"+j)),ASI.every(([k])=>hay(k)),hay("nota")||hay("cond"),hay("barr")||hay("apoyo"),hay("rec")][i]}
 function ficha(){
- const m=mia(),P=FA[m],N=P?{...NIV[x.nivel],fo:P[0],ne:P[1],ap:P[2]}:NIV[x.nivel];let h="";
- if(paso==0)h=campo("nom","Apellidos y nombres")+campo("edad","Edad")+campo("grado","Grado cursado")+campo("sec","Sección")+campo("her","Número de hermanos y lugar que ocupa")+txt("info","Información familiar relevante")+txt("cont","Dato de contacto de los padres");
- if(paso==1)h=FAM.map(([k,t,l,m])=>`<div class="item"><label>${t}</label>${ops(k,l,m)}<input data-k="${k}_o" placeholder="Observación" value="${esc(x.r[k+"_o"])}"></div>`).join("");
+ const N=NIV[x.nivel];let h="";
+ const caja=c=>`<div class="q">${c}</div>`,seg=(k,l,m)=>`<div class="seg">${ops(k,l,m)}</div>`,obs=(k,p)=>`<input data-k="${k}_o" placeholder="${p}" value="${esc(x.r[k+"_o"])}">`;
+ if(paso==0)h=caja(`<div class="g2"><div class="todo">${campo("nom","Apellidos y nombres")}</div><div>${campo("edad","Edad")}</div><div>${campo("grado","Grado cursado")}</div><div>${campo("sec","Sección")}</div><div>${campo("her",'Hermanos y lugar que ocupa <span class="op">(opcional)</span>')}</div></div>`)+txt("info","Información familiar relevante")+txt("cont","Dato de contacto de los padres");
+ if(paso==1)h=FAM.map(([k,t,l,m])=>caja(`<label>${t}</label>${seg(k,l,m)}${obs(k,"Observación (opcional)")}`)).join("");
  if(paso==2)h=txt("fort","Fortalezas, cualidades o intereses",N.fo)+txt("deb","Debilidades, limitaciones o necesidades",N.ne)+txt("rel","Relación con sus compañeros",N.re);
- if(paso==3)h="<p>Marca la calificación y edita la descripción con los logros reales. Las áreas que dejes vacías no se imprimen. Para desmarcar, vuelve a pulsar la letra.</p>"+areas(x.nivel).filter(([a])=>!m||a===m).map(([a,i])=>`<div class="item"><label>${esc(a)}</label>${ops("n"+i,N.e)}${String(i)[0]==="_"?`<button class="s f" data-do="quitar" data-v="${esc(a)}">Quitar área</button>`:""}${conclusiones(x.nivel,a,x.r["n"+i]).map(c=>`<button class="s f" data-do="conc" data-k="d${esc(i)}" data-v="${esc(c)}">${esc(c)}</button>`).join("")}<textarea data-k="d${esc(i)}">${esc(x.r["d"+i])}</textarea></div>`).join("")+`<label>Agregar otra área o taller</label><input id="na" placeholder="Ejemplo: Tutoría"><button data-do="area">Agregar área</button>`;
- if(paso==4)h=ASI.map(([k,t])=>`<div class="item"><label>${t}</label>${ops(k,FR)}<input data-k="${k}_o" placeholder="Describa brevemente" value="${esc(x.r[k+"_o"])}"></div>`).join("");
- if(paso==5)h=`<label>Nota de conducta (en números, de 0 a 20)</label><input data-k="nota" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="Ejemplo: 16" value="${esc(x.r.nota)}">`+txt("cond","Descripción de la conducta",CONDUCTA);
+ if(paso==3)h=`<p class="ayuda">Marca la calificación y edita la descripción. Las áreas vacías no se imprimen. Para desmarcar, vuelve a pulsar la letra.</p>`+areas(x.nivel).map(([a,i])=>{const c=conclusiones(x.nivel,a,x.r["n"+i]);return caja(`<div class="qh"><b>${esc(a)}</b>${seg("n"+i,N.e)}</div>${c.length?`<div class="chips sug">${c.map(t=>`<button class="s f" data-do="conc" data-k="d${esc(i)}" data-v="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:""}<textarea data-k="d${esc(i)}" placeholder="Descripción del logro">${esc(x.r["d"+i])}</textarea>${String(i)[0]==="_"?`<button class="s del" data-do="quitar" data-v="${esc(a)}">Quitar área</button>`:""}`)}).join("")+caja(`<label>Agregar otra área o taller</label><input id="na" placeholder="Ejemplo: Tutoría"><p><button data-do="area">Agregar área</button></p>`);
+ if(paso==4)h=ASI.map(([k,t])=>caja(`<label>${t}</label>${seg(k,FR)}${obs(k,"Describa brevemente (opcional)")}`)).join("");
+ if(paso==5)h=caja(`<label>Nota de conducta (en números, de 0 a 20)</label><input data-k="nota" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="Ejemplo: 16" style="max-width:200px" value="${esc(x.r.nota)}">`)+txt("cond","Descripción de la conducta",CONDUCTA);
  if(paso==6)h=txt("barr","Barrera educativa que enfrenta",BAR)+txt("apoyo","Apoyo educativo que requiere",N.ap);
- if(paso==7)h=txt("rec","Recomendaciones para el nuevo grado",P?P[3]:[...REC,...(N.rc||[])]);
- const hecho=[["nom"],["viv","par","com","afe","apo"],["fort","deb","rel"],areas(x.nivel).map(([,i])=>"n"+i),["as","pu","ju"],["nota","cond"],["barr","apoyo"],["rec"]].map((l,i)=>i?l.some(k=>[].concat(x.r[k]||[]).length):!!x.nom);
- app.innerHTML=`<div class="fcab"><button class="s" data-do="volver">← Mis estudiantes</button><button class="s" data-do="uno" data-v="${esc(x.id)}">Anexo 3 en PDF</button><button class="s" data-do="word1" data-v="${esc(x.id)}">Anexo 3 en Word</button><h2>${esc(x.nom)}</h2><p>${esc(x.nivel+" · "+x.grado+" "+x.sec)} · ${hecho.filter(Boolean).length} de 8 apartados con datos</p><div class="av"><i style="width:${hecho.filter(Boolean).length*12.5}%"></i></div></div>
- <div class="fl"><nav class="lat">${PASOS.map((p,i)=>`<button class="${i==paso?"on":"s"}${hecho[i]?" hecho":""}" data-do="paso" data-v="${i}">${p}</button>`).join("")}</nav>
- <div class="c"><h3>${PASOS[paso]}</h3>${h}<div class="pie"><span>${paso?`<button class="s" data-do="paso" data-v="${paso-1}">Anterior</button>`:""}</span><span>${paso<7?`<button data-do="paso" data-v="${paso+1}">Guardar y seguir</button>`:`<button class="s" data-do="copiar">Aplicar asistencia a todo el salón</button><button data-do="fin">Guardar ficha completa</button>`}</span></div></div></div>`}
+ if(paso==7)h=txt("rec","Recomendaciones para el nuevo grado",[...REC,...(N.rc||[])]);
+ const n=PASOS.filter((p,i)=>hecho(i)).length;
+ app.innerHTML=marco(`<div class="yo"><span class="av">${ini(x.nom)}</span><strong>${esc(x.nom)}</strong><small>${esc(x.nivel+" · "+x.grado+" "+x.sec)}</small><div class="barra"><span style="width:${n*100/8}%"></span></div><small>${n} de 8 apartados con datos</small></div>`,
+ PASOS.map((p,i)=>item("paso",i,hecho(i)&&i!=paso?"✓":i+1,TIT[i],i==paso?"on":hecho(i)?"ya":"")).join("")+item("volver","","←","Volver a la lista"),
+ `<div class="titulo"><div><small>PASO ${paso+1} DE 8</small><h2>${TIT[paso]}</h2></div><div><button class="s" data-do="uno" data-v="${esc(x.id)}">Anexo 3 en PDF</button><button class="s" data-do="word1" data-v="${esc(x.id)}">Anexo 3 en Word</button></div></div>${h}
+ <div class="pie">${paso?`<button class="s" data-do="paso" data-v="${paso-1}">← Anterior</button>`:"<span></span>"}<div>${paso<7?`<button data-do="paso" data-v="${paso+1}">Guardar y seguir →</button>`:`<button class="s" data-do="copiar">Aplicar asistencia a todo el salón</button><button data-do="fin">Guardar ficha completa</button>`}</div></div>`)}
 
 function hoja(f){
  const r=f.r,v=t=>esc(t).replace(/\n/g,"<br>");
@@ -336,7 +334,7 @@ function hoja(f){
  const marcas=(k,l)=>l.map(o=>[].concat(r[k]||[]).includes(o)?`<b style="color:${AZ}">☒ ${o}</b>`:`<span style="color:#667085">☐ ${o}</span>`).join("<br>");
  const valor=lista=>tabla([cab(["Aspecto","32%"],["Valoración","33%"],["Observación","35%"]),...lista.map(([k,t,l])=>celda(t,{bg:CL,c:AZ,b:1})+celda(marcas(k,l))+celda(v(r[k+"_o"])))]);
  const COL={AD:"#cdeeda",A:"#d5e6fb",B:"#fdeec2",C:"#f9d5d3"};
- const notas=areas(f.nivel).filter(([a])=>!mia(f.nivel)||a===mia(f.nivel)).map(([a,i])=>[a,r["n"+i]||"",String(r["d"+i]||"").trim()]).filter(y=>y[1]||y[2]);
+ const notas=areas(f.nivel).map(([a,i])=>[a,r["n"+i]||"",String(r["d"+i]||"").trim()]).filter(y=>y[1]||y[2]);
  const firma=(t,n)=>`<td width="${cfg.sub?33:50}%" style="border:none;text-align:center;padding:0 6pt;vertical-align:top">_______________________<br>${n?esc(n)+"<br>":""}<b style="color:${AZ}">${t}</b></td>`;
  return `<div class="pag" style="font-family:Calibri,'Segoe UI',Arial,sans-serif;font-size:10.5pt;color:#1b2433">
  <table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border-bottom:4pt solid ${CE}"><tr>
@@ -346,7 +344,7 @@ function hoja(f){
  <span style="font-size:18pt;font-weight:bold">ANEXO N.° 3</span><br>
  <span style="font-size:12.5pt;font-weight:bold">FICHA DE TRAYECTORIA EDUCATIVA DEL ESTUDIANTE</span><br>
  <span style="font-size:10pt">Año 2026</span></td></tr></table>
- ${titulo("I","DATOS GENERALES")}${tabla([["Nombres y apellidos",`<b>${v(f.nom)}</b>`],["Edad",v(f.edad)],["Grado cursado",v(`${f.grado} de ${f.nivel} ${f.sec}`)],["Docente",v(cfg.docente)],["Hermanos y lugar que ocupa",v(f.her)],["Información familiar",v(r.info)],["Contacto de los padres",v(r.cont)]].map(([k,t])=>dato(k,t)))}
+ ${titulo("I","DATOS GENERALES")}${tabla([["Nombres y apellidos",`<b>${v(f.nom)}</b>`],["Edad",v(f.edad)],["Grado cursado",v(`${f.grado} de ${f.nivel} ${f.sec}`)],["Docente",v(cfg.docente)],...(String(f.her??"").trim()?[["Hermanos y lugar que ocupa",v(f.her)]]:[]),["Información familiar",v(r.info)],["Contacto de los padres",v(r.cont)]].map(([k,t])=>dato(k,t)))}
  ${titulo("II","ESTUDIANTE Y FAMILIA")}${valor(FAM)}
  ${titulo("III","ESTUDIANTE")}${tabla([["Fortalezas, cualidades o intereses",v(r.fort)],["Debilidades, limitaciones o necesidades",v(r.deb)],["Relación con sus compañeros",v(r.rel)]].map(([k,t])=>dato(k,t)))}
  ${titulo("IV","ESTUDIANTE Y APRENDIZAJE")}${tabla([cab(["Área","28%"],["Nivel de logro","12%"],["Descripción","60%"]),...notas.map(([a,n,d])=>celda(esc(a),{bg:CL,c:AZ,b:1})+celda(n,{bg:COL[n],b:1,al:"center",vm:"middle"})+celda(v(d)))])}
@@ -365,8 +363,8 @@ document.addEventListener("change",e=>{if(x&&(e.target.dataset.k||e.target.datas
 document.addEventListener("click",async e=>{
  const b=e.target.closest("[data-do]");if(!b)return;const{do:a,k,v,m}=b.dataset;
  if(a==="abrir"){x=lista.find(f=>f.id===v);paso=0;ficha()}
- if(a==="vista"){vista=v;inicio()}
  if(a==="volver")inicio();
+ if(a==="ir"){b.parentNode.querySelectorAll("button").forEach(q=>q.classList.toggle("on",q===b));document.getElementById(v).scrollIntoView({behavior:"smooth"})}
  if(a==="paso"){await guardar(x);paso=+v;ficha();scrollTo(0,0)}
  if(a==="conc"){const t=(x.r[k]||"").trim(),auto=esAuto(t);x.r[k]=!t||auto?v:t+" "+v;await guardar(x);ficha()}
  if(a==="eliminar")await eliminar(v);
