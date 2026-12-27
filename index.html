@@ -200,6 +200,7 @@ function inicio(){x=null;
  <div class="c" id="s2"><h3>Importar estudiantes</h3>
  <p>Excel con columnas: DNI, APELLIDOS Y NOMBRES, GRADO, SECCIÓN (opcional: EDAD, HERMANOS). El grado puede ser PRIMERO, 1 o 1.°. También carga, si vienen: AREA, NIVEL DE LOGRO, ASISTENCIA, PUNTUALIDAD, JUSTIFICA, NOTA CONDUCTA y OBSERVACION.</p><button class="s" data-do="plantilla">Descargar plantilla</button>
  <label>Nivel</label><select id="niv">${nivelAsig?"":`<option value="">Elige el nivel</option>`}${(nivelAsig?[nivelAsig]:Object.keys(NIV)).map(n=>`<option>${n}</option>`).join("")}</select>
+ <div id="carea"></div>
  <label>Archivo Excel</label><input type="file" id="xl" accept=".xlsx,.xls">
  <details><summary><b>Agregar un estudiante a mano</b> (usa el nivel elegido arriba)</summary>
  <label>DNI</label><input id="m_dni" inputmode="numeric"><label>Apellidos y nombres</label><input id="m_nom">
@@ -214,7 +215,7 @@ function inicio(){x=null;
  $("#doc").onchange=e=>{cfg.docente=e.target.value=e.target.value.trim().replace(/\s+/g," ");guardarCfg()};
  $("#col").onchange=e=>{cfg.colegio=e.target.value;guardarCfg()};
  $("#ins").onchange=async e=>{try{const m=await createImageBitmap(e.target.files[0]),z=Math.min(1,220/Math.max(m.width,m.height)),c=document.createElement("canvas");c.width=m.width*z;c.height=m.height*z;c.getContext("2d").drawImage(m,0,0,c.width,c.height);cfg.logo=c.toDataURL("image/png");await guardarCfg();inicio()}catch(err){alert("No se pudo leer la imagen. Usa un archivo PNG o JPG.")}};
- $("#xl").onchange=importar;$("#niv").onchange=()=>{const n=$("#niv").value;$("#m_gra").innerHTML=n?NIV[n].g.map(g=>`<option>${g}</option>`).join(""):'<option value="">Elige primero el nivel</option>'};$("#fil").onchange=e=>{filtro=e.target.value;inicio()};if(nivelAsig)$("#niv").onchange()}
+ $("#xl").onchange=importar;$("#niv").onchange=()=>{const n=$("#niv").value;$("#carea").innerHTML=n==="Secundaria"?selArea():"";$("#m_gra").innerHTML=n?NIV[n].g.map(g=>`<option>${g}</option>`).join(""):'<option value="">Elige primero el nivel</option>'};$("#fil").onchange=e=>{filtro=e.target.value;inicio()};if(nivelAsig)$("#niv").onchange()}
 
 const ini=n=>esc(String(n||"?").trim().split(/\s+/).slice(0,2).map(p=>p[0]).join("").toUpperCase());
 const marco=(cab,items,cuerpo)=>`<div class="app"><aside class="menu">${cab}<nav>${items}</nav></aside><section>${cuerpo}</section></div>`;
@@ -224,9 +225,9 @@ const COLS=["DNI","APELLIDOS Y NOMBRES","GRADO","SECCIÓN","EDAD","HERMANOS"];
 function gradoDe(niv,t){t=limpio(t);let n=t.match(/\d+/)?.[0];
  if(!n&&niv!=="Inicial"){const i=["PRIM","SEGU","TERC","CUAR","QUIN","SEXT"].findIndex(o=>t.startsWith(o));if(i>=0)n=String(i+1)}
  return NIV[niv].g.find(g=>n&&parseInt(g)===+n)}
-function datosDe(niv,o,dudas){const r={},area=limpio(o.AREA),logro=limpio(o["NIVEL DE LOGRO"]);
+function datosDe(niv,o,dudas){const r={},nombre=o.AREA||(niv==="Secundaria"?cfg.area||"":""),area=limpio(nombre),logro=limpio(o["NIVEL DE LOGRO"]);
  if(area){const a=areas(niv).find(([q])=>limpio(q)===area);
-  if(!a)dudas.add(`El área "${o.AREA}" no existe en ${niv}`);
+  if(!a)dudas.add(`El área "${nombre}" no existe en ${niv}`);
   else{if(NIV[niv].e.includes(logro)){r["n"+a[1]]=logro;r["d"+a[1]]=LOG[logro]}else if(logro)dudas.add(`Nivel de logro "${o["NIVEL DE LOGRO"]}" no válido`);
    if(o.OBSERVACION)r["d"+a[1]]=[r["d"+a[1]],o.OBSERVACION].filter(Boolean).join(" ")}}
  for(const[c,k]of[["ASISTENCIA","as"],["PUNTUALIDAD","pu"],["JUSTIFICA","ju"]]){const v=FR.find(f=>limpio(f)===limpio(o[c]));if(v)r[k]=v;else if(o[c])dudas.add(`${c}: "${o[c]}" no es Siempre, Ocasionalmente ni Casi nunca`)}
@@ -306,13 +307,15 @@ async function crear(){
 const TIT=["Datos generales","Estudiante y familia","Características del estudiante","Aprendizaje por áreas","Asistencia y puntualidad","Conducta","Barreras y apoyos","Recomendaciones"];
 function hecho(i){const r=x.r,hay=k=>r[k]&&r[k].length;
  return[x.nom&&x.grado,FAM.every(([k])=>hay(k)),["fort","deb","rel"].some(hay),areas(x.nivel).some(([,j])=>hay("n"+j)||hay("d"+j)),ASI.every(([k])=>hay(k)),hay("nota")||hay("cond"),hay("barr")||hay("apoyo"),hay("rec")][i]}
+const selArea=()=>`<label for="marea">Área que vas a llenar</label><select id="marea"><option value="">Todas las áreas</option>${areas("Secundaria").map(([a])=>`<option ${a===cfg.area?"selected":""}>${esc(a)}</option>`).join("")}</select>`;
+document.addEventListener("change",async e=>{if(e.target.id!=="marea")return;cfg.area=e.target.value;await guardarCfg();if(x)ficha()});
 function ficha(){
  const N=NIV[x.nivel];let h="";
  const caja=c=>`<div class="q">${c}</div>`,seg=(k,l,m)=>`<div class="seg">${ops(k,l,m)}</div>`,obs=(k,p)=>`<input data-k="${k}_o" placeholder="${p}" value="${esc(x.r[k+"_o"])}">`;
  if(paso==0)h=caja(`<div class="g2"><div class="todo">${campo("nom","Apellidos y nombres")}</div><div>${campo("edad","Edad")}</div><div>${campo("grado","Grado cursado")}</div><div>${campo("sec","Sección")}</div><div>${campo("her",'Hermanos y lugar que ocupa <span class="op">(opcional)</span>')}</div></div>`)+txt("info","Información familiar relevante")+txt("cont","Dato de contacto de los padres");
  if(paso==1)h=FAM.map(([k,t,l,m])=>caja(`<label>${t}</label>${seg(k,l,m)}${obs(k,"Observación (opcional)")}`)).join("");
  if(paso==2)h=txt("fort","Fortalezas, cualidades o intereses",N.fo)+txt("deb","Debilidades, limitaciones o necesidades",N.ne)+txt("rel","Relación con sus compañeros",N.re);
- if(paso==3)h=`<p class="ayuda">Marca la calificación y edita la descripción. Las áreas vacías no se imprimen. Para desmarcar, vuelve a pulsar la letra.</p>`+areas(x.nivel).map(([a,i])=>{const c=conclusiones(x.nivel,a,x.r["n"+i]);return caja(`<div class="qh"><b>${esc(a)}</b>${seg("n"+i,N.e)}</div>${c.length?`<div class="chips sug">${c.map(t=>`<button class="s f" data-do="conc" data-k="d${esc(i)}" data-v="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:""}<textarea data-k="d${esc(i)}" placeholder="Descripción del logro">${esc(x.r["d"+i])}</textarea>${String(i)[0]==="_"?`<button class="s del" data-do="quitar" data-v="${esc(a)}">Quitar área</button>`:""}`)}).join("")+caja(`<label>Agregar otra área o taller</label><input id="na" placeholder="Ejemplo: Tutoría"><p><button data-do="area">Agregar área</button></p>`);
+ if(paso==3)h=(x.nivel==="Secundaria"?caja(selArea()):"")+`<p class="ayuda">Marca la calificación y edita la descripción. Las áreas vacías no se imprimen. Para desmarcar, vuelve a pulsar la letra.</p>`+areas(x.nivel).filter(([a,i])=>x.nivel!=="Secundaria"||!areas(x.nivel).some(([q])=>q===cfg.area)||a===cfg.area||x.r["n"+i]||x.r["d"+i]).map(([a,i])=>{const c=conclusiones(x.nivel,a,x.r["n"+i]);return caja(`<div class="qh"><b>${esc(a)}</b>${seg("n"+i,N.e)}</div>${c.length?`<div class="chips sug">${c.map(t=>`<button class="s f" data-do="conc" data-k="d${esc(i)}" data-v="${esc(t)}">${esc(t)}</button>`).join("")}</div>`:""}<textarea data-k="d${esc(i)}" placeholder="Descripción del logro">${esc(x.r["d"+i])}</textarea>${String(i)[0]==="_"?`<button class="s del" data-do="quitar" data-v="${esc(a)}">Quitar área</button>`:""}`)}).join("")+caja(`<label>Agregar otra área o taller</label><input id="na" placeholder="Ejemplo: Tutoría"><p><button data-do="area">Agregar área</button></p>`);
  if(paso==4)h=ASI.map(([k,t])=>caja(`<label>${t}</label>${seg(k,FR)}${obs(k,"Describa brevemente (opcional)")}`)).join("");
  if(paso==5)h=caja(`<label>Nota de conducta (en números, de 0 a 20)</label><input data-k="nota" type="number" min="0" max="20" step="1" inputmode="numeric" placeholder="Ejemplo: 16" style="max-width:200px" value="${esc(x.r.nota)}">`)+txt("cond","Descripción de la conducta",CONDUCTA);
  if(paso==6)h=txt("barr","Barrera educativa que enfrenta",BAR)+txt("apoyo","Apoyo educativo que requiere",N.ap);
@@ -375,7 +378,7 @@ document.addEventListener("click",async e=>{
  if(a==="fin"){const falta=[...FAM.slice(1),...ASI].some(([q])=>!x.r[q]);if(falta)return alert("Faltan casillas por marcar en los apartados II o V.");x.ok=true;await guardar(x);inicio()}
  if(a==="copiar"&&confirm("Se copiarán las tres marcas de asistencia a todos los estudiantes del mismo grado y sección.")){
   for(const f of lista.filter(f=>f!==x&&f.nivel===x.nivel&&f.grado===x.grado&&f.sec===x.sec)){ASI.forEach(([q])=>{if(x.r[q])f.r[q]=x.r[q]});await guardar(f)}}
- if(a==="area"){const n=$("#na").value.trim(),l=cfg.areas[x.nivel]||[];if(n&&!areas(x.nivel).some(([q])=>q.toLowerCase()===n.toLowerCase())){cfg.areas[x.nivel]=[...l,n];await guardarCfg();ficha()}}
+ if(a==="area"){const n=$("#na").value.trim(),l=cfg.areas[x.nivel]||[];if(n&&!areas(x.nivel).some(([q])=>q.toLowerCase()===n.toLowerCase())){cfg.areas[x.nivel]=[...l,n];if(x.nivel==="Secundaria"&&cfg.area)cfg.area=n;await guardarCfg();ficha()}}
  if(a==="quitar"&&confirm("El área se quitará de todas las fichas de este nivel.")){cfg.areas[x.nivel]=cfg.areas[x.nivel].filter(q=>q!==v);await guardarCfg();ficha()}
  if(a==="panel")panel();
  if(a==="crear")crear();
